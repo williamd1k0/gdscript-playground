@@ -21,6 +21,7 @@ if __name__ == "__main__":
     import json
     import sys
 
-    args = json.loads(sys.argv[1])
+    code_block = sys.argv[1] if len(sys.argv) > 1 else "print(Engine.get_version_info().string)"
+    args = {"code": code_block}
     result = main(args)
     print(json.dumps(result.get("body", "")))
