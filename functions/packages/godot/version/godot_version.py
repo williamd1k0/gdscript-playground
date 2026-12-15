@@ -1,1 +1,1 @@
-GODOT_VERSION = "4.3.stable.official.77dcf97d8"
+GODOT_VERSION = "4.7.2.stable.ed1daf0bf"

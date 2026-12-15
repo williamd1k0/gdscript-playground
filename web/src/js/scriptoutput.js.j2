@@ -1,53 +1,49 @@
 var OUTPUT;
 
-$(document).ready(function() {
-	OUTPUT = CodeMirror(document.querySelector('#console'), {
-		lineNumbers: false,
-		indentUnit: 4,
-		indentWithTabs: true,
-		scrollbarStyle: 'null',
-		readOnly: 'nocursor',
-		theme: 'night',
-		value: '',
-		inputStyle: 'contenteditable',
-	});
-	
-	$("form#run-script").on("submit", function(event) {
-		event.preventDefault();
-		OUTPUT.setValue('');
-		var code = EDITOR.getValue();
-		document.querySelector('input[name=code]').value = code;
-		document.querySelector('#spinner').classList.add('active');
-		$.get({
-			url: this.action,
-			headers: {
-				'X-Require-Whisk-Auth': {{ site.gdscript_function.token | tojson }}
-			}
-		}, $(this).serialize(), function(result){
-			document.querySelector('#spinner').classList.remove('active');
-			switch(result.result) {
-				case 'ok':
-					var output = result.output.trim();
-					if (!output) output = 'None';
-					OUTPUT.setValue(output);
-					break;
-				case 'error':
-					OUTPUT.setValue(result.message);
-					show_error(result.line-1);
-					throw new Error(result.error+': '+result.message, '<gdscript>', result.line);
-				default:
-					console.error('Unknown response.');
-					console.error(result);
-			}
-		});
+document.addEventListener("DOMContentLoaded", function() {
+	OUTPUT = new EditorView({
+		parent: document.querySelector("#console"),
+		extensions: [
+			EditorState.readOnly.of(true),
+			EditorView.editable.of(false),
+			EditorView.contentAttributes.of({"aria-label": "Script output"}),
+			CodeMirror.night,
+		],
 	});
 
-	$.get({
-		url: "{{ site.function_url + site.version_function.url }}",
-		headers: {
-			'X-Require-Whisk-Auth': {{ site.version_function.token | tojson }}
+	document.querySelector("#run-script").addEventListener("submit", async function(event) {
+		event.preventDefault();
+		EDITOR.dispatch({effects: markError.of(null)});
+		replaceDocument(OUTPUT, '');
+		const params = new FormData(this);
+		params.set("code", EDITOR.state.doc.toString());
+		const spinner = document.querySelector("#spinner");
+		spinner.classList.add("active");
+		try {
+			const response = await requestFunction(this.action, {{ site.gdscript_function.token | tojson }}, params);
+			const result = await response.json();
+			switch (result.result) {
+				case 'ok':
+					replaceDocument(OUTPUT, result.output.trim() || 'None');
+					break;
+				case 'error':
+					replaceDocument(OUTPUT, result.message);
+					EDITOR.dispatch({effects: markError.of(Number(result.line))});
+					break;
+				default:
+					throw new Error("Unknown response.");
+			}
+		} catch (error) {
+			replaceDocument(OUTPUT, "Could not run script: " + error.message);
+		} finally {
+			spinner.classList.remove("active");
 		}
-	}, function(result) {
-		document.querySelector("#godot-version").textContent = result;
 	});
+
+	requestFunction({{ (site.function_url + site.version_function.url) | tojson }}, {{ site.version_function.token | tojson }})
+		.then(response => response.text())
+		.then(version => {
+			document.querySelector("#godot-version").textContent = version;
+		})
+		.catch(error => console.error("Could not load Godot version", error));
 });

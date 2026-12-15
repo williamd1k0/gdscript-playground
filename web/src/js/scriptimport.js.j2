@@ -19,41 +19,31 @@ function has_external_script() {
 	return get_external_script_source() !== undefined;
 }
 
-function fetch_external_script() {
+async function fetch_external_script() {
 	let source = get_external_script_source();
 	if (source === undefined) return;
 	switch (source) {
 		case "code":
-			EDITOR.setValue(decodeURIComponent(location.search.match(/code=(.+)/)[1]));
+			replaceDocument(EDITOR, decodeURIComponent(location.search.match(/code=(.+)/)[1]));
 		break;
 		case "lz":
-			EDITOR.setValue(LZString.decompressFromEncodedURIComponent(location.search.substring(1)));
+			replaceDocument(EDITOR, LZString.decompressFromEncodedURIComponent(location.search.substring(1)));
 		break;
 		case "rentry":
-			var data = {
-				"id": location.search.match(/rentry=(.+)&?/)[1]
+		case "gist": {
+			const imports = {
+				rentry: [{{ (site.function_url + site.rentry_function.url) | tojson }}, {{ site.rentry_function.token | tojson }}],
+				gist: [{{ (site.function_url + site.gist_function.url) | tojson }}, {{ site.gist_function.token | tojson }}],
 			};
-			$.get({
-				url: "{{ site.function_url + site.rentry_function.url }}",
-				headers: {
-					'X-Require-Whisk-Auth': {{ site.rentry_function.token | tojson }},
-				}
-			}, data, function(result) {
-				EDITOR.setValue(result);
-			});
-		break;
-		case "gist":
-			var data = {
-				"id": location.search.match(/gist=(.+)&?/)[1]
-			};
-			$.get({
-				url: "{{ site.function_url + site.gist_function.url }}",
-				headers: {
-					'X-Require-Whisk-Auth': {{ site.gist_function.token | tojson }},
-				}
-			}, data, function(result) {
-				EDITOR.setValue(result);
-			});
-		break;
+			const [endpoint, token] = imports[source];
+			const id = new URLSearchParams(location.search).get(source);
+			try {
+				const response = await requestFunction(endpoint, token, {id});
+				replaceDocument(EDITOR, await response.text());
+			} catch (error) {
+				replaceDocument(EDITOR, "# Could not load script: " + error.message);
+			}
+			break;
+		}
 	}
 }

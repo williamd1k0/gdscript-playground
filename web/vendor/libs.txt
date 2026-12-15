@@ -1,0 +1,5 @@
+bootstrap (CSS only): 4.6.2
+codemirror: 6.0.2
+@uiw/codemirror-theme-dracula: 4.25.14
+@fazelstudio/codemirror-lang-gdscript: 0.1.0
+lz-string: 1.4.4

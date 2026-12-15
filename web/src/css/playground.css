@@ -71,3 +71,32 @@ and (max-width : 520px) {
         width: 80%;
     }
 }
+.main-container .col-sm {
+    min-width: 0;
+}
+
+@media (orientation: portrait) {
+    .main-container .col-sm {
+        flex-basis: 100%;
+    }
+}
+
+#editor .cm-editor, #console .cm-editor {
+    height: 300px;
+}
+
+#editor .script-error {
+    background-color: rgb(138, 26, 69);
+}
+
+#ShareModal {
+    width: min(500px, 95%);
+    padding: 0;
+    border: none;
+    border-radius: .3rem;
+    background: transparent;
+}
+
+#ShareModal::backdrop {
+    background: rgba(0, 0, 0, .5);
+}

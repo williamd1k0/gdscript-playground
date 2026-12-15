@@ -1,0 +1,5 @@
+optimize = "size_extra"
+deprecated = "no"
+vulkan = "no"
+opengl3 = "no"
+d3d12 = "no"

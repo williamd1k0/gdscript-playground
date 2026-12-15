@@ -1,0 +1,23 @@
+FROM quay.io/pypa/manylinux_2_28_x86_64
+
+RUN yum install -y \
+    git make cmake pkgconfig curl \
+    zlib-devel libX11-devel libXcursor-devel \
+    libXinerama-devel libXi-devel libXrandr-devel \
+    mesa-libGL-devel \
+    && yum clean all
+
+RUN curl -fsSLo /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py \
+    && python3 /tmp/get-pip.py \
+    && python3 -m pip install scons \
+    && rm /tmp/get-pip.py
+
+RUN git clone --depth 1 \
+    --branch 4.7.2-stable \
+    https://github.com/godotengine/godot.git /godot
+
+WORKDIR /godot
+
+COPY custom.py /godot
+
+CMD ["sh", "-c", "scons platform=linuxbsd target=template_release arch=x86_64 production=yes debug_symbols=no disable_path_overrides=no -j$(nproc)"]
