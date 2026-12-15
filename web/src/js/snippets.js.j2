@@ -15,7 +15,7 @@ $(document).ready(function() {
 	}
 	
 	function click_callback(code) {
-		EDITOR.setValue(code);
-		OUTPUT.setValue('');
+		replaceDocument(EDITOR, code);
+		replaceDocument(OUTPUT, '');
 	}
 });

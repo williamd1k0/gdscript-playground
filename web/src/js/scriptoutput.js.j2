@@ -1,21 +1,21 @@
 var OUTPUT;
 
 $(document).ready(function() {
-	OUTPUT = CodeMirror(document.querySelector('#console'), {
-		lineNumbers: false,
-		indentUnit: 4,
-		indentWithTabs: true,
-		scrollbarStyle: 'null',
-		readOnly: 'nocursor',
-		theme: 'night',
-		value: '',
-		inputStyle: 'contenteditable',
+	OUTPUT = new EditorView({
+		parent: document.querySelector("#console"),
+		extensions: [
+			EditorState.readOnly.of(true),
+			EditorView.editable.of(false),
+			EditorView.contentAttributes.of({"aria-label": "Script output"}),
+			CodeMirror.night,
+		],
 	});
-	
+
 	$("form#run-script").on("submit", function(event) {
 		event.preventDefault();
-		OUTPUT.setValue('');
-		var code = EDITOR.getValue();
+		EDITOR.dispatch({effects: markError.of(null)});
+		replaceDocument(OUTPUT, '');
+		var code = EDITOR.state.doc.toString();
 		document.querySelector('input[name=code]').value = code;
 		document.querySelector('#spinner').classList.add('active');
 		$.get({
@@ -29,11 +29,11 @@ $(document).ready(function() {
 				case 'ok':
 					var output = result.output.trim();
 					if (!output) output = 'None';
-					OUTPUT.setValue(output);
+					replaceDocument(OUTPUT, output);
 					break;
 				case 'error':
-					OUTPUT.setValue(result.message);
-					show_error(result.line-1);
+					replaceDocument(OUTPUT, result.message);
+					EDITOR.dispatch({effects: markError.of(Number(result.line))});
 					throw new Error(result.error+': '+result.message, '<gdscript>', result.line);
 				default:
 					console.error('Unknown response.');

@@ -24,10 +24,10 @@ function fetch_external_script() {
 	if (source === undefined) return;
 	switch (source) {
 		case "code":
-			EDITOR.setValue(decodeURIComponent(location.search.match(/code=(.+)/)[1]));
+			replaceDocument(EDITOR, decodeURIComponent(location.search.match(/code=(.+)/)[1]));
 		break;
 		case "lz":
-			EDITOR.setValue(LZString.decompressFromEncodedURIComponent(location.search.substring(1)));
+			replaceDocument(EDITOR, LZString.decompressFromEncodedURIComponent(location.search.substring(1)));
 		break;
 		case "rentry":
 			var data = {
@@ -39,7 +39,7 @@ function fetch_external_script() {
 					'X-Require-Whisk-Auth': {{ site.rentry_function.token | tojson }},
 				}
 			}, data, function(result) {
-				EDITOR.setValue(result);
+				replaceDocument(EDITOR, result);
 			});
 		break;
 		case "gist":
@@ -52,7 +52,7 @@ function fetch_external_script() {
 					'X-Require-Whisk-Auth': {{ site.gist_function.token | tojson }},
 				}
 			}, data, function(result) {
-				EDITOR.setValue(result);
+				replaceDocument(EDITOR, result);
 			});
 		break;
 	}

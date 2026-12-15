@@ -2,48 +2,72 @@
 var EDITOR;
 var SAMPLE = {{ data.default_code.code | tojson }};
 
-function show_error(line) {
-	EDITOR.markText({line:line, ch:0}, {line:line, ch:null}, {
-		css: 'background-color: rgb(138, 26, 69)',
-		clearOnEnter: true,
-	});
-}
+const { EditorState, EditorView, StateEffect, StateField, Decoration, keymap } = CodeMirror;
+
+const markError = StateEffect.define();
+const errorLine = StateField.define({
+	create: () => Decoration.none,
+	update(marks, transaction) {
+		for (const effect of transaction.effects) {
+			if (effect.is(markError)) {
+				const line = effect.value;
+				if (!Number.isInteger(line) || line < 1 || line > transaction.newDoc.lines) {
+					return Decoration.none;
+				}
+				const start = transaction.newDoc.line(line).from;
+				return Decoration.set([Decoration.line({class: "script-error"}).range(start)]);
+			}
+		}
+		if (transaction.docChanged) return Decoration.none;
+		if (transaction.selection && marks.size) {
+			const line = transaction.newDoc.lineAt(transaction.selection.main.head);
+			if (marks.iter().from === line.from) return Decoration.none;
+		}
+		return marks;
+	},
+	provide: field => EditorView.decorations.from(field),
+});
 
 $(document).ready(function() {
-	var sample = SAMPLE;
-	if (has_external_script()) {
-		sample = "# Fetching script...";
-	}
-	EDITOR = CodeMirror(document.querySelector('#editor'), {
-		lineNumbers: true,
-		indentUnit: 4,
-		indentWithTabs: false,
-		scrollbarStyle: 'null',
-		theme: 'dracula',
-		mode: "gdscript",
-		value: sample,
-		inputStyle: 'contenteditable',
-	});
-
-	EDITOR.setOption("extraKeys", {
-		'Ctrl-Enter': function(cm) {
-		  $("form#run-script").submit();
-		}
+	EDITOR = new EditorView({
+		parent: document.querySelector("#editor"),
+		doc: has_external_script() ? "# Fetching script..." : SAMPLE,
+		extensions: [
+			keymap.of([
+				{key: "Ctrl-Enter", run() {
+					$("form#run-script").submit();
+					return true;
+				}},
+				CodeMirror.indentWithTab,
+			]),
+			CodeMirror.basicSetup,
+			CodeMirror.dracula,
+			CodeMirror.gdscript(),
+			CodeMirror.indentUnit.of("    "),
+			EditorView.contentAttributes.of({"aria-label": "GDScript editor"}),
+			errorLine,
+		],
 	});
 
 	$(".share").on("click", function(event) {
-		var code = EDITOR.getValue();
+		var code = EDITOR.state.doc.toString();
 		var url = location.pathname+"?"+LZString.compressToEncodedURIComponent(code);
 		$('#share-url').text(url);
 		document.querySelector('#share-url').href = url;
 	});
 
 	$("#new-script").on("click", function(event) {
-		EDITOR.setValue(SAMPLE);
-		OUTPUT.setValue('');
+		replaceDocument(EDITOR, SAMPLE);
+		replaceDocument(OUTPUT, '');
 	});
 
 	fetch_external_script();
-
 });
 
+function replaceDocument(view, text) {
+	view.dispatch({
+		changes: {from: 0, to: view.state.doc.length, insert: text || ""},
+		selection: {anchor: 0},
+		scrollIntoView: true,
+	});
+}

@@ -1,0 +1,19 @@
+{
+  "name": "playground-codemirror",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@fazelstudio/codemirror-lang-gdscript": "0.1.0",
+    "@uiw/codemirror-theme-dracula": "4.25.14",
+    "codemirror": "6.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -71,3 +71,14 @@ and (max-width : 520px) {
         width: 80%;
     }
 }
+.main-container .col-sm {
+    min-width: 0;
+}
+
+#editor .cm-editor, #console .cm-editor {
+    height: 300px;
+}
+
+#editor .script-error {
+    background-color: rgb(138, 26, 69);
+}
