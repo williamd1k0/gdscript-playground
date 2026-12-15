@@ -1,21 +1,49 @@
-
 var SNIPPETS = {{ data.snippets | tojson }};
 
-$(document).ready(function() {
-	var menu = $("#menu-snippets");
-	// <a class="dropdown-item" href="#">Hello World</a>
-	for (let snippet of SNIPPETS) {
-		var a = document.createElement('a');
-		a.href = '#';
-		a.classList.add('dropdown-item');
-		a.classList.add('bg-dark');
-		a.textContent = snippet.name;
-		$(a).on('click', click_callback.bind(null, snippet.code));
-		menu.append(a);
+document.addEventListener("DOMContentLoaded", function() {
+	const toggle = document.querySelector(".navbar-toggler");
+	const navbar = document.querySelector("#navbarSupportedContent");
+	toggle.addEventListener("click", () => {
+		toggle.setAttribute("aria-expanded", navbar.classList.toggle("show"));
+	});
+
+	const examples = document.querySelector("#navbarDropdown");
+	const menu = document.querySelector("#menu-snippets");
+	function showExamples(open) {
+		menu.classList.toggle("show", open);
+		examples.setAttribute("aria-expanded", open);
 	}
-	
-	function click_callback(code) {
-		replaceDocument(EDITOR, code);
-		replaceDocument(OUTPUT, '');
+
+	examples.addEventListener("click", event => {
+		event.preventDefault();
+		showExamples(!menu.classList.contains("show"));
+	});
+	document.addEventListener("click", event => {
+		if (!examples.contains(event.target)) showExamples(false);
+	});
+	examples.parentElement.addEventListener("keydown", event => {
+		if (event.key === "Escape") {
+			showExamples(false);
+			examples.focus();
+		} else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			event.preventDefault();
+			showExamples(true);
+			const next = event.key === "ArrowDown" ? event.target.nextElementSibling : event.target.previousElementSibling;
+			if (event.target === examples) menu.firstElementChild?.focus();
+			else next?.focus();
+		}
+	});
+
+	for (const snippet of SNIPPETS) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.classList.add("dropdown-item", "bg-dark");
+		button.textContent = snippet.name;
+		button.addEventListener("click", () => {
+			replaceDocument(EDITOR, snippet.code);
+			replaceDocument(OUTPUT, '');
+			examples.focus();
+		});
+		menu.append(button);
 	}
 });

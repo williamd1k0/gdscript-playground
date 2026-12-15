@@ -28,14 +28,14 @@ const errorLine = StateField.define({
 	provide: field => EditorView.decorations.from(field),
 });
 
-$(document).ready(function() {
+document.addEventListener("DOMContentLoaded", function() {
 	EDITOR = new EditorView({
 		parent: document.querySelector("#editor"),
 		doc: has_external_script() ? "# Fetching script..." : SAMPLE,
 		extensions: [
 			keymap.of([
 				{key: "Ctrl-Enter", run() {
-					$("form#run-script").submit();
+					document.querySelector("#run-script").requestSubmit();
 					return true;
 				}},
 				CodeMirror.indentWithTab,
@@ -49,14 +49,21 @@ $(document).ready(function() {
 		],
 	});
 
-	$(".share").on("click", function(event) {
+	const dialog = document.querySelector("#ShareModal");
+	dialog.addEventListener("click", event => {
+		if (event.target === dialog) dialog.close();
+	});
+	document.querySelector(".share").addEventListener("click", function() {
 		var code = EDITOR.state.doc.toString();
 		var url = location.pathname+"?"+LZString.compressToEncodedURIComponent(code);
-		$('#share-url').text(url);
-		document.querySelector('#share-url').href = url;
+		const link = document.querySelector("#share-url");
+		link.textContent = url;
+		link.href = url;
+		dialog.showModal();
 	});
 
-	$("#new-script").on("click", function(event) {
+	document.querySelector("#new-script").addEventListener("click", function(event) {
+		event.preventDefault();
 		replaceDocument(EDITOR, SAMPLE);
 		replaceDocument(OUTPUT, '');
 	});

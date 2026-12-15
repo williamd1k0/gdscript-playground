@@ -82,3 +82,15 @@ and (max-width : 520px) {
 #editor .script-error {
     background-color: rgb(138, 26, 69);
 }
+
+#ShareModal {
+    width: min(500px, 95%);
+    padding: 0;
+    border: none;
+    border-radius: .3rem;
+    background: transparent;
+}
+
+#ShareModal::backdrop {
+    background: rgba(0, 0, 0, .5);
+}
