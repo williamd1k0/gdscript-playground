@@ -1,8 +1,10 @@
 export { basicSetup, EditorView } from "codemirror";
-export { EditorState, StateEffect, StateField } from "@codemirror/state";
+export { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
 export { Decoration, keymap } from "@codemirror/view";
 export { indentUnit } from "@codemirror/language";
-export { indentWithTab } from "@codemirror/commands";
+export { indentWithTab, insertNewlineKeepIndent } from "@codemirror/commands";
+export { acceptCompletion, autocompletion, selectedCompletion } from "@codemirror/autocomplete";
+export { gdscriptCompletions } from "./completion.js";
 export { gdscript } from "@fazelstudio/codemirror-lang-gdscript";
 export { dracula } from "@uiw/codemirror-theme-dracula";
 
