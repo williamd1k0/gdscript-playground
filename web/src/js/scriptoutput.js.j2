@@ -15,12 +15,12 @@ document.addEventListener("DOMContentLoaded", function() {
 		event.preventDefault();
 		EDITOR.dispatch({effects: markError.of(null)});
 		replaceDocument(OUTPUT, '');
-		const params = new FormData(this);
-		params.set("code", EDITOR.state.doc.toString());
+		const params = Object.fromEntries(new FormData(this));
+		params.code = EDITOR.state.doc.toString();
 		const spinner = document.querySelector("#spinner");
 		spinner.classList.add("active");
 		try {
-			const response = await requestFunction(this.action, params);
+			const response = await requestFunction(this.action, params, 'POST');
 			const result = await response.json();
 			switch (result.result) {
 				case 'ok':
