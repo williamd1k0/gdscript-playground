@@ -1,0 +1,486 @@
+GDScript Playground | Godot 4.8-stable
+======================================
+
+This inventory covers godot-playground.patch and the module exclusions in
+custom.py for the Linux release template. A whole-class entry covers all its
+members. Individual bindings are listed under the class that declares them,
+so subclasses inherit the same restrictions. Editor-only APIs, deprecated
+APIs already omitted by deprecated=no and renderer differences are outside
+this list. Legacy bindings touched by the patch are recorded separately.
+
+The patch changes script access. Godot can still use native APIs internally.
+This inventory does not establish that untrusted scripts are isolated.
+
+GDScript syntax
+----------------
+  preload("res://...")       Disabled at parse time.
+  extends "res://base.gd"    File-based inheritance is disabled.
+                             Named bases such as extends Node still work.
+
+Global functions removed
+------------------------
+  bytes_to_var_with_objects()
+  dict_to_inst()
+  instance_from_id()
+  load()
+  str_to_var()
+
+Singletons removed from the engine registry
+-------------------------------------------
+  GDExtensionManager
+  IP
+  ProjectSettings
+  ResourceLoader
+  ResourceSaver
+
+Class registrations removed by the patch
+----------------------------------------
+  DirAccess
+  DTLSServer
+  FileAccess
+  FileDialog
+  GDExtension
+  GDExtensionManager
+  HTTPClient
+  HTTPRequest
+  IP
+  PacketPeerDTLS
+  PacketPeerUDP
+  PCKPacker
+  ProjectSettings
+  ResourceLoader
+  ResourceSaver
+  RichTextLabel
+  StreamPeerTCP
+  StreamPeerTLS
+  StreamPeerUDS
+  TCPServer
+  UDPServer
+  UDSServer
+
+Classes excluded by build settings
+----------------------------------
+Each group names the module followed by its runtime classes. The fbx and
+theora modules are excluded through dependencies.
+
+enet
+  ENetConnection
+  ENetMultiplayerPeer
+  ENetPacketPeer
+
+fbx (requires gltf)
+  FBXDocument
+  FBXState
+
+gltf
+  GLTFAccessor
+  GLTFAnimation
+  GLTFBufferView
+  GLTFCamera
+  GLTFDocument
+  GLTFDocumentExtension
+  GLTFDocumentExtensionConvertImporterMesh
+  GLTFLight
+  GLTFMesh
+  GLTFNode
+  GLTFObjectModelProperty
+  GLTFPhysicsBody
+  GLTFPhysicsShape
+  GLTFSkeleton
+  GLTFSkin
+  GLTFSpecGloss
+  GLTFState
+  GLTFTexture
+  GLTFTextureSampler
+
+mp3
+  AudioStreamMP3
+
+multiplayer
+  MultiplayerSpawner
+  MultiplayerSynchronizer
+  OfflineMultiplayerPeer
+  SceneMultiplayer
+  SceneReplicationConfig
+
+ogg
+  OggPacketSequence
+  OggPacketSequencePlayback
+
+raycast
+  No script class registrations. Disables the Embree occlusion backend.
+
+text_server_adv
+  TextServerAdvanced
+
+theora (requires ogg and vorbis)
+  VideoStreamTheora
+
+upnp
+  UPNP
+  UPNPDevice
+
+vorbis
+  AudioStreamOggVorbis
+  AudioStreamPlaybackOggVorbis
+
+webrtc
+  WebRTCDataChannel
+  WebRTCDataChannelExtension
+  WebRTCMultiplayerPeer
+  WebRTCPeerConnection
+  WebRTCPeerConnectionExtension
+
+websocket
+  WebSocketMultiplayerPeer
+  WebSocketPeer
+
+zip
+  ZIPPacker
+  ZIPReader
+
+Property bindings removed by the patch
+--------------------------------------
+  CompressedTexture2D.load_path
+  CompressedTexture3D.load_path
+  CompressedTextureLayered.load_path
+  DirAccess.include_hidden
+  DirAccess.include_navigational
+  FileAccess.big_endian
+  LinkButton.uri
+  Node.scene_file_path
+  PackedScene._bundled
+  Resource.resource_path
+  Shader.code
+  ShaderInclude.code
+  StreamedTexture2D.load_path
+  VideoStream.file
+
+Method bindings removed by the patch
+------------------------------------
+This includes explicit binding changes on classes also listed above.
+A removed property may still have a separately callable getter.
+
+  AudioStreamWAV.load_from_file()
+  AudioStreamWAV.save_to_wav()
+
+  CompressedTexture2D.load()
+
+  CompressedTexture3D.load()
+
+  CompressedTextureLayered.load()
+
+  ConfigFile.load()
+  ConfigFile.load_encrypted()
+  ConfigFile.load_encrypted_pass()
+  ConfigFile.parse()
+  ConfigFile.save()
+  ConfigFile.save_encrypted()
+  ConfigFile.save_encrypted_pass()
+
+  CryptoKey.load()
+  CryptoKey.save()
+
+  DirAccess.change_dir()
+  DirAccess.copy()
+  DirAccess.copy_absolute()
+  DirAccess.create_link()
+  DirAccess.create_temp()
+  DirAccess.current_is_dir()
+  DirAccess.dir_exists()
+  DirAccess.dir_exists_absolute()
+  DirAccess.file_exists()
+  DirAccess.get_current_dir()
+  DirAccess.get_current_drive()
+  DirAccess.get_directories()
+  DirAccess.get_directories_at()
+  DirAccess.get_drive_count()
+  DirAccess.get_drive_label()
+  DirAccess.get_drive_name()
+  DirAccess.get_files()
+  DirAccess.get_files_at()
+  DirAccess.get_filesystem_type()
+  DirAccess.get_include_hidden()
+  DirAccess.get_include_navigational()
+  DirAccess.get_next()
+  DirAccess.get_open_error()
+  DirAccess.get_space_left()
+  DirAccess.is_bundle()
+  DirAccess.is_case_sensitive()
+  DirAccess.is_equivalent()
+  DirAccess.is_link()
+  DirAccess.list_dir_begin()
+  DirAccess.list_dir_end()
+  DirAccess.make_dir()
+  DirAccess.make_dir_absolute()
+  DirAccess.make_dir_recursive()
+  DirAccess.make_dir_recursive_absolute()
+  DirAccess.open()
+  DirAccess.read_link()
+  DirAccess.remove()
+  DirAccess.remove_absolute()
+  DirAccess.rename()
+  DirAccess.rename_absolute()
+  DirAccess.set_include_hidden()
+  DirAccess.set_include_navigational()
+
+  DisplayServer.clipboard_get()
+  DisplayServer.clipboard_get_image()
+  DisplayServer.clipboard_get_primary()
+  DisplayServer.clipboard_has()
+  DisplayServer.clipboard_has_image()
+  DisplayServer.clipboard_set()
+  DisplayServer.clipboard_set_primary()
+  DisplayServer.dialog_input_text()
+  DisplayServer.dialog_show()
+  DisplayServer.file_dialog_show()
+  DisplayServer.file_dialog_with_options_show()
+  DisplayServer.set_native_icon()
+
+  FileAccess.close()
+  FileAccess.create_temp()
+  FileAccess.eof_reached()
+  FileAccess.file_exists()
+  FileAccess.flush()
+  FileAccess.get_16()
+  FileAccess.get_32()
+  FileAccess.get_64()
+  FileAccess.get_8()
+  FileAccess.get_access_time()
+  FileAccess.get_as_text()
+  FileAccess.get_buffer()
+  FileAccess.get_csv_line()
+  FileAccess.get_double()
+  FileAccess.get_error()
+  FileAccess.get_extended_attribute()
+  FileAccess.get_extended_attribute_string()
+  FileAccess.get_extended_attributes_list()
+  FileAccess.get_file_as_bytes()
+  FileAccess.get_file_as_string()
+  FileAccess.get_float()
+  FileAccess.get_half()
+  FileAccess.get_hidden_attribute()
+  FileAccess.get_length()
+  FileAccess.get_line()
+  FileAccess.get_md5()
+  FileAccess.get_modified_time()
+  FileAccess.get_open_error()
+  FileAccess.get_pascal_string()
+  FileAccess.get_path()
+  FileAccess.get_path_absolute()
+  FileAccess.get_position()
+  FileAccess.get_read_only_attribute()
+  FileAccess.get_real()
+  FileAccess.get_sha256()
+  FileAccess.get_size()
+  FileAccess.get_unix_permissions()
+  FileAccess.get_var()
+  FileAccess.is_big_endian()
+  FileAccess.is_open()
+  FileAccess.open()
+  FileAccess.open_compressed()
+  FileAccess.open_encrypted()
+  FileAccess.open_encrypted_with_pass()
+  FileAccess.remove_extended_attribute()
+  FileAccess.resize()
+  FileAccess.seek()
+  FileAccess.seek_end()
+  FileAccess.set_big_endian()
+  FileAccess.set_extended_attribute()
+  FileAccess.set_extended_attribute_string()
+  FileAccess.set_hidden_attribute()
+  FileAccess.set_read_only_attribute()
+  FileAccess.set_unix_permissions()
+  FileAccess.store_16()
+  FileAccess.store_32()
+  FileAccess.store_64()
+  FileAccess.store_8()
+  FileAccess.store_buffer()
+  FileAccess.store_csv_line()
+  FileAccess.store_double()
+  FileAccess.store_float()
+  FileAccess.store_half()
+  FileAccess.store_line()
+  FileAccess.store_pascal_string()
+  FileAccess.store_real()
+  FileAccess.store_string()
+  FileAccess.store_var()
+
+  FontFile.load_bitmap_font()
+  FontFile.load_dynamic_font()
+
+  GDExtensionManager.get_extension()
+  GDExtensionManager.get_loaded_extensions()
+  GDExtensionManager.is_extension_loaded()
+  GDExtensionManager.load_extension()
+  GDExtensionManager.load_extension_from_function()
+  GDExtensionManager.reload_extension()
+  GDExtensionManager.unload_extension()
+
+  Image.load()
+  Image.load_from_file()
+  Image.save_dds()
+  Image.save_exr()
+  Image.save_jpg()
+  Image.save_png()
+  Image.save_webp()
+
+  IP.clear_cache()
+  IP.erase_resolve_item()
+  IP.get_local_addresses()
+  IP.get_local_interfaces()
+  IP.get_resolve_item_address()
+  IP.get_resolve_item_addresses()
+  IP.get_resolve_item_status()
+  IP.resolve_hostname()
+  IP.resolve_hostname_addresses()
+  IP.resolve_hostname_queue_item()
+
+  JSON.to_native()
+
+  LinkButton.set_uri()
+
+  Marshalls.base64_to_variant()
+
+  Node.set_scene_file_path()
+
+  OS.alert()
+  OS.close_midi_inputs()
+  OS.crash()
+  OS.create_instance()
+  OS.create_process()
+  OS.execute()
+  OS.execute_with_pipe()
+  OS.get_cache_dir()
+  OS.get_cmdline_args()
+  OS.get_cmdline_user_args()
+  OS.get_config_dir()
+  OS.get_connected_midi_inputs()
+  OS.get_data_dir()
+  OS.get_environment()
+  OS.get_executable_path()
+  OS.get_granted_permissions()
+  OS.get_process_exit_code()
+  OS.get_process_id()
+  OS.get_restart_on_exit_arguments()
+  OS.get_system_ca_certificates()
+  OS.get_system_dir()
+  OS.get_system_font_path()
+  OS.get_system_font_path_for_text()
+  OS.get_system_fonts()
+  OS.get_temp_dir()
+  OS.get_unique_id()
+  OS.get_user_data_dir()
+  OS.has_environment()
+  OS.is_process_running()
+  OS.is_restart_on_exit_set()
+  OS.kill()
+  OS.move_to_trash()
+  OS.open_midi_inputs()
+  OS.open_with_program()
+  OS.read_buffer_from_stdin()
+  OS.read_string_from_stdin()
+  OS.request_permission()
+  OS.request_permissions()
+  OS.revoke_granted_permissions()
+  OS.set_environment()
+  OS.set_restart_on_exit()
+  OS.set_use_file_access_save_and_swap()
+  OS.shell_open()
+  OS.shell_show_in_file_manager()
+  OS.unset_environment()
+
+  PackedByteArray.decode_var()
+  PackedByteArray.decode_var_size()
+  PackedByteArray.has_encoded_var()
+
+  PackedScene._set_bundled_scene()
+
+  PacketPeer.get_var()
+
+  ProjectSettings.globalize_path()
+  ProjectSettings.load_resource_pack()
+  ProjectSettings.localize_path()
+  ProjectSettings.save()
+  ProjectSettings.save_custom()
+
+  RenderingServer.shader_set_code()
+
+  Resource.set_path()
+  Resource.set_path_cache()
+  Resource.take_over_path()
+
+  ResourceLoader.add_resource_format_loader()
+  ResourceLoader.exists()
+  ResourceLoader.get_cached_ref()
+  ResourceLoader.get_dependencies()
+  ResourceLoader.get_recognized_extensions_for_type()
+  ResourceLoader.get_resource_type()
+  ResourceLoader.get_resource_uid()
+  ResourceLoader.has_cached()
+  ResourceLoader.list_directory()
+  ResourceLoader.load()
+  ResourceLoader.load_threaded_get()
+  ResourceLoader.load_threaded_get_status()
+  ResourceLoader.load_threaded_request()
+  ResourceLoader.remove_resource_format_loader()
+  ResourceLoader.set_abort_on_missing_resources()
+
+  ResourceSaver.add_resource_format_saver()
+  ResourceSaver.get_recognized_extensions()
+  ResourceSaver.get_resource_id_for_path()
+  ResourceSaver.remove_resource_format_saver()
+  ResourceSaver.save()
+  ResourceSaver.set_uid()
+
+  ResourceUID.create_id_for_path()
+  ResourceUID.ensure_path()
+  ResourceUID.path_to_uid()
+
+  SceneTree.change_scene_to_file()
+  SceneTree.reload_current_scene()
+
+  Shader.set_code()
+
+  ShaderInclude.set_code()
+
+  StreamedTexture2D.load()
+
+  StreamPeer.get_var()
+
+  TextServer.load_support_data()
+  TextServer.save_support_data()
+
+  VideoStream.set_file()
+
+  X509Certificate.load()
+  X509Certificate.save()
+
+  XMLParser.open()
+
+Legacy compatibility bindings removed by the patch
+--------------------------------------------------
+  DisplayServer.file_dialog_show()
+  DisplayServer.file_dialog_with_options_show()
+  FileAccess.create_temp()
+  FileAccess.get_as_text()
+  FileAccess.open_encrypted()
+  FileAccess.store_16()
+  FileAccess.store_32()
+  FileAccess.store_64()
+  FileAccess.store_8()
+  FileAccess.store_buffer()
+  FileAccess.store_csv_line()
+  FileAccess.store_double()
+  FileAccess.store_float()
+  FileAccess.store_half()
+  FileAccess.store_line()
+  FileAccess.store_pascal_string()
+  FileAccess.store_real()
+  FileAccess.store_string()
+  FileAccess.store_var()
+  GDExtension.close_library()
+  GDExtension.initialize_library()
+  GDExtension.open_library()
+  Image.save_exr()
+  OS.execute_with_pipe()

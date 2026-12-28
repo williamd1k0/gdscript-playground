@@ -15,12 +15,12 @@ document.addEventListener("DOMContentLoaded", function() {
 		event.preventDefault();
 		EDITOR.dispatch({effects: markError.of(null)});
 		replaceDocument(OUTPUT, '');
-		const params = new FormData(this);
-		params.set("code", EDITOR.state.doc.toString());
+		const params = Object.fromEntries(new FormData(this));
+		params.code = EDITOR.state.doc.toString();
 		const spinner = document.querySelector("#spinner");
 		spinner.classList.add("active");
 		try {
-			const response = await requestFunction(this.action, {{ site.gdscript_function.token | tojson }}, params);
+			const response = await requestFunction(this.action, params, 'POST');
 			const result = await response.json();
 			switch (result.result) {
 				case 'ok':
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function() {
 		}
 	});
 
-	requestFunction({{ (site.function_url + site.version_function.url) | tojson }}, {{ site.version_function.token | tojson }})
+	requestFunction({{ (site.function_url + site.version_function.url) | tojson }})
 		.then(response => response.text())
 		.then(version => {
 			document.querySelector("#godot-version").textContent = version;

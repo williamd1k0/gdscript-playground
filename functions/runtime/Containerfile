@@ -9,14 +9,17 @@ RUN yum install -y \
 
 RUN curl -fsSLo /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py \
     && python3 /tmp/get-pip.py \
-    && python3 -m pip install scons \
+    && python3 -m pip install scons zstandard \
     && rm /tmp/get-pip.py
 
 RUN git clone --depth 1 \
-    --branch 4.7.2-stable \
+    --branch 4.8-stable \
     https://github.com/godotengine/godot.git /godot
 
 WORKDIR /godot
+
+COPY godot-playground.patch /tmp/godot-playground.patch
+RUN git apply --whitespace=error /tmp/godot-playground.patch
 
 COPY custom.py /godot
 

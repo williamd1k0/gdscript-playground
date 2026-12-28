@@ -106,3 +106,5 @@ node_modules/
 *.sqlite3
 
 *.cuda-proj
+
+.do-access-key*

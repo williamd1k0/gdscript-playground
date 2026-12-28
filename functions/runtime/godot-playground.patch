@@ -1,0 +1,1438 @@
+diff --git a/core/config/project_settings.cpp b/core/config/project_settings.cpp
+index ef156b71f6..898f728210 100644
+--- a/core/config/project_settings.cpp
++++ b/core/config/project_settings.cpp
+@@ -1679,12 +1679,12 @@ void ProjectSettings::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("add_property_info", "hint"), &ProjectSettings::_add_property_info_bind);
+ 	ClassDB::bind_method(D_METHOD("set_restart_if_changed", "name", "restart"), &ProjectSettings::set_restart_if_changed);
+ 	ClassDB::bind_method(D_METHOD("clear", "name"), &ProjectSettings::clear);
+-	ClassDB::bind_method(D_METHOD("localize_path", "path"), &ProjectSettings::localize_path);
+-	ClassDB::bind_method(D_METHOD("globalize_path", "path"), &ProjectSettings::globalize_path);
+-	ClassDB::bind_method(D_METHOD("save"), &ProjectSettings::save);
+-	ClassDB::bind_method(D_METHOD("load_resource_pack", "pack", "replace_files", "offset"), &ProjectSettings::load_resource_pack, DEFVAL(true), DEFVAL(0));
++	// ClassDB::bind_method(D_METHOD("localize_path", "path"), &ProjectSettings::localize_path);
++	// ClassDB::bind_method(D_METHOD("globalize_path", "path"), &ProjectSettings::globalize_path);
++	// ClassDB::bind_method(D_METHOD("save"), &ProjectSettings::save);
++	// ClassDB::bind_method(D_METHOD("load_resource_pack", "pack", "replace_files", "offset"), &ProjectSettings::load_resource_pack, DEFVAL(true), DEFVAL(0));
+ 
+-	ClassDB::bind_method(D_METHOD("save_custom", "file"), &ProjectSettings::_save_custom_bnd);
++	// ClassDB::bind_method(D_METHOD("save_custom", "file"), &ProjectSettings::_save_custom_bnd);
+ 
+ 	// Change tracking methods
+ 	ClassDB::bind_method(D_METHOD("get_changed_settings"), &ProjectSettings::get_changed_settings);
+diff --git a/core/core_bind.compat.inc b/core/core_bind.compat.inc
+index 260865221c..d9f79b5551 100644
+--- a/core/core_bind.compat.inc
++++ b/core/core_bind.compat.inc
+@@ -60,7 +60,7 @@ void OS::_bind_compatibility_methods() {
+ 	ClassDB::bind_compatibility_method(D_METHOD("read_string_from_stdin", "buffer_size"), &OS::read_string_from_stdin);
+ 	ClassDB::bind_compatibility_method(D_METHOD("read_buffer_from_stdin", "buffer_size"), &OS::read_buffer_from_stdin);
+ 	ClassDB::bind_compatibility_method(D_METHOD("read_string_from_stdin"), &OS::_read_string_from_stdin_bind_compat_91201);
+-	ClassDB::bind_compatibility_method(D_METHOD("execute_with_pipe", "path", "arguments"), &OS::_execute_with_pipe_bind_compat_94434);
++	// ClassDB::bind_compatibility_method(D_METHOD("execute_with_pipe", "path", "arguments"), &OS::_execute_with_pipe_bind_compat_94434);
+ }
+ 
+ } // namespace CoreBind
+diff --git a/core/core_bind.cpp b/core/core_bind.cpp
+index b4223bbd52..65c15632ac 100644
+--- a/core/core_bind.cpp
++++ b/core/core_bind.cpp
+@@ -147,22 +147,22 @@ Vector<String> ResourceLoader::list_directory(const String &p_directory) {
+ }
+ 
+ void ResourceLoader::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load_threaded_request", "path", "type_hint", "use_sub_threads", "cache_mode"), &ResourceLoader::load_threaded_request, DEFVAL(""), DEFVAL(false), DEFVAL(CACHE_MODE_REUSE));
+-	ClassDB::bind_method(D_METHOD("load_threaded_get_status", "path", "progress"), &ResourceLoader::load_threaded_get_status, DEFVAL_ARRAY);
+-	ClassDB::bind_method(D_METHOD("load_threaded_get", "path"), &ResourceLoader::load_threaded_get);
+-
+-	ClassDB::bind_method(D_METHOD("load", "path", "type_hint", "cache_mode"), &ResourceLoader::load, DEFVAL(""), DEFVAL(CACHE_MODE_REUSE));
+-	ClassDB::bind_method(D_METHOD("get_recognized_extensions_for_type", "type"), &ResourceLoader::get_recognized_extensions_for_type);
+-	ClassDB::bind_method(D_METHOD("add_resource_format_loader", "format_loader", "at_front"), &ResourceLoader::add_resource_format_loader, DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("remove_resource_format_loader", "format_loader"), &ResourceLoader::remove_resource_format_loader);
+-	ClassDB::bind_method(D_METHOD("set_abort_on_missing_resources", "abort"), &ResourceLoader::set_abort_on_missing_resources);
+-	ClassDB::bind_method(D_METHOD("get_dependencies", "path"), &ResourceLoader::get_dependencies);
+-	ClassDB::bind_method(D_METHOD("has_cached", "path"), &ResourceLoader::has_cached);
+-	ClassDB::bind_method(D_METHOD("get_cached_ref", "path"), &ResourceLoader::get_cached_ref);
+-	ClassDB::bind_method(D_METHOD("exists", "path", "type_hint"), &ResourceLoader::exists, DEFVAL(""));
+-	ClassDB::bind_method(D_METHOD("get_resource_uid", "path"), &ResourceLoader::get_resource_uid);
+-	ClassDB::bind_method(D_METHOD("get_resource_type", "path"), &ResourceLoader::get_resource_type);
+-	ClassDB::bind_method(D_METHOD("list_directory", "directory_path"), &ResourceLoader::list_directory);
++	// ClassDB::bind_method(D_METHOD("load_threaded_request", "path", "type_hint", "use_sub_threads", "cache_mode"), &ResourceLoader::load_threaded_request, DEFVAL(""), DEFVAL(false), DEFVAL(CACHE_MODE_REUSE));
++	// ClassDB::bind_method(D_METHOD("load_threaded_get_status", "path", "progress"), &ResourceLoader::load_threaded_get_status, DEFVAL_ARRAY);
++	// ClassDB::bind_method(D_METHOD("load_threaded_get", "path"), &ResourceLoader::load_threaded_get);
++
++	// ClassDB::bind_method(D_METHOD("load", "path", "type_hint", "cache_mode"), &ResourceLoader::load, DEFVAL(""), DEFVAL(CACHE_MODE_REUSE));
++	// ClassDB::bind_method(D_METHOD("get_recognized_extensions_for_type", "type"), &ResourceLoader::get_recognized_extensions_for_type);
++	// ClassDB::bind_method(D_METHOD("add_resource_format_loader", "format_loader", "at_front"), &ResourceLoader::add_resource_format_loader, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("remove_resource_format_loader", "format_loader"), &ResourceLoader::remove_resource_format_loader);
++	// ClassDB::bind_method(D_METHOD("set_abort_on_missing_resources", "abort"), &ResourceLoader::set_abort_on_missing_resources);
++	// ClassDB::bind_method(D_METHOD("get_dependencies", "path"), &ResourceLoader::get_dependencies);
++	// ClassDB::bind_method(D_METHOD("has_cached", "path"), &ResourceLoader::has_cached);
++	// ClassDB::bind_method(D_METHOD("get_cached_ref", "path"), &ResourceLoader::get_cached_ref);
++	// ClassDB::bind_method(D_METHOD("exists", "path", "type_hint"), &ResourceLoader::exists, DEFVAL(""));
++	// ClassDB::bind_method(D_METHOD("get_resource_uid", "path"), &ResourceLoader::get_resource_uid);
++	// ClassDB::bind_method(D_METHOD("get_resource_type", "path"), &ResourceLoader::get_resource_type);
++	// ClassDB::bind_method(D_METHOD("list_directory", "directory_path"), &ResourceLoader::list_directory);
+ 
+ 	BIND_ENUM_CONSTANT(THREAD_LOAD_INVALID_RESOURCE);
+ 	BIND_ENUM_CONSTANT(THREAD_LOAD_IN_PROGRESS);
+@@ -212,12 +212,12 @@ ResourceUID::ID ResourceSaver::get_resource_id_for_path(const String &p_path, bo
+ }
+ 
+ void ResourceSaver::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("save", "resource", "path", "flags"), &ResourceSaver::save, DEFVAL(""), DEFVAL((uint32_t)FLAG_NONE));
+-	ClassDB::bind_method(D_METHOD("set_uid", "resource", "uid"), &ResourceSaver::set_uid);
+-	ClassDB::bind_method(D_METHOD("get_recognized_extensions", "type"), &ResourceSaver::get_recognized_extensions);
+-	ClassDB::bind_method(D_METHOD("add_resource_format_saver", "format_saver", "at_front"), &ResourceSaver::add_resource_format_saver, DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("remove_resource_format_saver", "format_saver"), &ResourceSaver::remove_resource_format_saver);
+-	ClassDB::bind_method(D_METHOD("get_resource_id_for_path", "path", "generate"), &ResourceSaver::get_resource_id_for_path, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("save", "resource", "path", "flags"), &ResourceSaver::save, DEFVAL(""), DEFVAL((uint32_t)FLAG_NONE));
++	// ClassDB::bind_method(D_METHOD("set_uid", "resource", "uid"), &ResourceSaver::set_uid);
++	// ClassDB::bind_method(D_METHOD("get_recognized_extensions", "type"), &ResourceSaver::get_recognized_extensions);
++	// ClassDB::bind_method(D_METHOD("add_resource_format_saver", "format_saver", "at_front"), &ResourceSaver::add_resource_format_saver, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("remove_resource_format_saver", "format_saver"), &ResourceSaver::remove_resource_format_saver);
++	// ClassDB::bind_method(D_METHOD("get_resource_id_for_path", "path", "generate"), &ResourceSaver::get_resource_id_for_path, DEFVAL(false));
+ 
+ 	BIND_BITFIELD_FLAG(FLAG_NONE);
+ 	BIND_BITFIELD_FLAG(FLAG_RELATIVE_PATHS);
+@@ -763,13 +763,13 @@ void OS::remove_script_loggers(const ScriptLanguage *p_script) {
+ 
+ void OS::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_entropy", "size"), &OS::get_entropy);
+-	ClassDB::bind_method(D_METHOD("get_system_ca_certificates"), &OS::get_system_ca_certificates);
+-	ClassDB::bind_method(D_METHOD("get_connected_midi_inputs"), &OS::get_connected_midi_inputs);
+-	ClassDB::bind_method(D_METHOD("open_midi_inputs"), &OS::open_midi_inputs);
+-	ClassDB::bind_method(D_METHOD("close_midi_inputs"), &OS::close_midi_inputs);
++	// ClassDB::bind_method(D_METHOD("get_system_ca_certificates"), &OS::get_system_ca_certificates);
++	// ClassDB::bind_method(D_METHOD("get_connected_midi_inputs"), &OS::get_connected_midi_inputs);
++	// ClassDB::bind_method(D_METHOD("open_midi_inputs"), &OS::open_midi_inputs);
++	// ClassDB::bind_method(D_METHOD("close_midi_inputs"), &OS::close_midi_inputs);
+ 
+-	ClassDB::bind_method(D_METHOD("alert", "text", "title"), &OS::alert, DEFVAL("Alert!"));
+-	ClassDB::bind_method(D_METHOD("crash", "message"), &OS::crash);
++	// ClassDB::bind_method(D_METHOD("alert", "text", "title"), &OS::alert, DEFVAL("Alert!"));
++	// ClassDB::bind_method(D_METHOD("crash", "message"), &OS::crash);
+ 
+ 	ClassDB::bind_method(D_METHOD("set_low_processor_usage_mode", "enable"), &OS::set_low_processor_usage_mode);
+ 	ClassDB::bind_method(D_METHOD("is_in_low_processor_usage_mode"), &OS::is_in_low_processor_usage_mode);
+@@ -783,46 +783,46 @@ void OS::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_processor_count"), &OS::get_processor_count);
+ 	ClassDB::bind_method(D_METHOD("get_processor_name"), &OS::get_processor_name);
+ 
+-	ClassDB::bind_method(D_METHOD("get_system_fonts"), &OS::get_system_fonts);
+-	ClassDB::bind_method(D_METHOD("get_system_font_path", "font_name", "weight", "stretch", "italic"), &OS::get_system_font_path, DEFVAL(400), DEFVAL(100), DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("get_system_font_path_for_text", "font_name", "text", "locale", "script", "weight", "stretch", "italic"), &OS::get_system_font_path_for_text, DEFVAL(String()), DEFVAL(String()), DEFVAL(400), DEFVAL(100), DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("get_executable_path"), &OS::get_executable_path);
++	// ClassDB::bind_method(D_METHOD("get_system_fonts"), &OS::get_system_fonts);
++	// ClassDB::bind_method(D_METHOD("get_system_font_path", "font_name", "weight", "stretch", "italic"), &OS::get_system_font_path, DEFVAL(400), DEFVAL(100), DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("get_system_font_path_for_text", "font_name", "text", "locale", "script", "weight", "stretch", "italic"), &OS::get_system_font_path_for_text, DEFVAL(String()), DEFVAL(String()), DEFVAL(400), DEFVAL(100), DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("get_executable_path"), &OS::get_executable_path);
+ 
+-	ClassDB::bind_method(D_METHOD("read_string_from_stdin", "buffer_size"), &OS::read_string_from_stdin, DEFVAL(1024));
+-	ClassDB::bind_method(D_METHOD("read_buffer_from_stdin", "buffer_size"), &OS::read_buffer_from_stdin, DEFVAL(1024));
++	// ClassDB::bind_method(D_METHOD("read_string_from_stdin", "buffer_size"), &OS::read_string_from_stdin, DEFVAL(1024));
++	// ClassDB::bind_method(D_METHOD("read_buffer_from_stdin", "buffer_size"), &OS::read_buffer_from_stdin, DEFVAL(1024));
+ 	ClassDB::bind_method(D_METHOD("get_stdin_type"), &OS::get_stdin_type);
+ 	ClassDB::bind_method(D_METHOD("get_stdout_type"), &OS::get_stdout_type);
+ 	ClassDB::bind_method(D_METHOD("get_stderr_type"), &OS::get_stderr_type);
+ 
+-	ClassDB::bind_method(D_METHOD("execute", "path", "arguments", "output", "read_stderr", "open_console"), &OS::execute, DEFVAL_ARRAY, DEFVAL(false), DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("execute_with_pipe", "path", "arguments", "blocking"), &OS::execute_with_pipe, DEFVAL(true));
+-	ClassDB::bind_method(D_METHOD("create_process", "path", "arguments", "open_console"), &OS::create_process, DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("create_instance", "arguments"), &OS::create_instance);
+-	ClassDB::bind_method(D_METHOD("open_with_program", "program_path", "paths"), &OS::open_with_program);
+-	ClassDB::bind_method(D_METHOD("kill", "pid"), &OS::kill);
+-	ClassDB::bind_method(D_METHOD("shell_open", "uri"), &OS::shell_open);
+-	ClassDB::bind_method(D_METHOD("shell_show_in_file_manager", "file_or_dir_path", "open_folder"), &OS::shell_show_in_file_manager, DEFVAL(true));
+-	ClassDB::bind_method(D_METHOD("is_process_running", "pid"), &OS::is_process_running);
+-	ClassDB::bind_method(D_METHOD("get_process_exit_code", "pid"), &OS::get_process_exit_code);
+-	ClassDB::bind_method(D_METHOD("get_process_id"), &OS::get_process_id);
+-
+-	ClassDB::bind_method(D_METHOD("has_environment", "variable"), &OS::has_environment);
+-	ClassDB::bind_method(D_METHOD("get_environment", "variable"), &OS::get_environment);
+-	ClassDB::bind_method(D_METHOD("set_environment", "variable", "value"), &OS::set_environment);
+-	ClassDB::bind_method(D_METHOD("unset_environment", "variable"), &OS::unset_environment);
++	// ClassDB::bind_method(D_METHOD("execute", "path", "arguments", "output", "read_stderr", "open_console"), &OS::execute, DEFVAL_ARRAY, DEFVAL(false), DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("execute_with_pipe", "path", "arguments", "blocking"), &OS::execute_with_pipe, DEFVAL(true));
++	// ClassDB::bind_method(D_METHOD("create_process", "path", "arguments", "open_console"), &OS::create_process, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("create_instance", "arguments"), &OS::create_instance);
++	// ClassDB::bind_method(D_METHOD("open_with_program", "program_path", "paths"), &OS::open_with_program);
++	// ClassDB::bind_method(D_METHOD("kill", "pid"), &OS::kill);
++	// ClassDB::bind_method(D_METHOD("shell_open", "uri"), &OS::shell_open);
++	// ClassDB::bind_method(D_METHOD("shell_show_in_file_manager", "file_or_dir_path", "open_folder"), &OS::shell_show_in_file_manager, DEFVAL(true));
++	// ClassDB::bind_method(D_METHOD("is_process_running", "pid"), &OS::is_process_running);
++	// ClassDB::bind_method(D_METHOD("get_process_exit_code", "pid"), &OS::get_process_exit_code);
++	// ClassDB::bind_method(D_METHOD("get_process_id"), &OS::get_process_id);
++
++	// ClassDB::bind_method(D_METHOD("has_environment", "variable"), &OS::has_environment);
++	// ClassDB::bind_method(D_METHOD("get_environment", "variable"), &OS::get_environment);
++	// ClassDB::bind_method(D_METHOD("set_environment", "variable", "value"), &OS::set_environment);
++	// ClassDB::bind_method(D_METHOD("unset_environment", "variable"), &OS::unset_environment);
+ 
+ 	ClassDB::bind_method(D_METHOD("get_name"), &OS::get_name);
+ 	ClassDB::bind_method(D_METHOD("get_distribution_name"), &OS::get_distribution_name);
+ 	ClassDB::bind_method(D_METHOD("get_version"), &OS::get_version);
+ 	ClassDB::bind_method(D_METHOD("get_version_alias"), &OS::get_version_alias);
+-	ClassDB::bind_method(D_METHOD("get_cmdline_args"), &OS::get_cmdline_args);
+-	ClassDB::bind_method(D_METHOD("get_cmdline_user_args"), &OS::get_cmdline_user_args);
++	// ClassDB::bind_method(D_METHOD("get_cmdline_args"), &OS::get_cmdline_args);
++	// ClassDB::bind_method(D_METHOD("get_cmdline_user_args"), &OS::get_cmdline_user_args);
+ 
+ 	ClassDB::bind_method(D_METHOD("get_video_adapter_driver_info"), &OS::get_video_adapter_driver_info);
+ 
+-	ClassDB::bind_method(D_METHOD("set_restart_on_exit", "restart", "arguments"), &OS::set_restart_on_exit, DEFVAL(Vector<String>()));
+-	ClassDB::bind_method(D_METHOD("is_restart_on_exit_set"), &OS::is_restart_on_exit_set);
+-	ClassDB::bind_method(D_METHOD("get_restart_on_exit_arguments"), &OS::get_restart_on_exit_arguments);
++	// ClassDB::bind_method(D_METHOD("set_restart_on_exit", "restart", "arguments"), &OS::set_restart_on_exit, DEFVAL(Vector<String>()));
++	// ClassDB::bind_method(D_METHOD("is_restart_on_exit_set"), &OS::is_restart_on_exit_set);
++	// ClassDB::bind_method(D_METHOD("get_restart_on_exit_arguments"), &OS::get_restart_on_exit_arguments);
+ 
+ 	ClassDB::bind_method(D_METHOD("delay_usec", "usec"), &OS::delay_usec);
+ 	ClassDB::bind_method(D_METHOD("delay_msec", "msec"), &OS::delay_msec);
+@@ -840,20 +840,20 @@ void OS::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_static_memory_peak_usage"), &OS::get_static_memory_peak_usage);
+ 	ClassDB::bind_method(D_METHOD("get_memory_info"), &OS::get_memory_info);
+ 
+-	ClassDB::bind_method(D_METHOD("move_to_trash", "path"), &OS::move_to_trash);
+-	ClassDB::bind_method(D_METHOD("get_user_data_dir"), &OS::get_user_data_dir);
+-	ClassDB::bind_method(D_METHOD("get_system_dir", "dir", "shared_storage"), &OS::get_system_dir, DEFVAL(true));
+-	ClassDB::bind_method(D_METHOD("get_config_dir"), &OS::get_config_dir);
+-	ClassDB::bind_method(D_METHOD("get_data_dir"), &OS::get_data_dir);
+-	ClassDB::bind_method(D_METHOD("get_cache_dir"), &OS::get_cache_dir);
+-	ClassDB::bind_method(D_METHOD("get_temp_dir"), &OS::get_temp_dir);
+-	ClassDB::bind_method(D_METHOD("get_unique_id"), &OS::get_unique_id);
++	// ClassDB::bind_method(D_METHOD("move_to_trash", "path"), &OS::move_to_trash);
++	// ClassDB::bind_method(D_METHOD("get_user_data_dir"), &OS::get_user_data_dir);
++	// ClassDB::bind_method(D_METHOD("get_system_dir", "dir", "shared_storage"), &OS::get_system_dir, DEFVAL(true));
++	// ClassDB::bind_method(D_METHOD("get_config_dir"), &OS::get_config_dir);
++	// ClassDB::bind_method(D_METHOD("get_data_dir"), &OS::get_data_dir);
++	// ClassDB::bind_method(D_METHOD("get_cache_dir"), &OS::get_cache_dir);
++	// ClassDB::bind_method(D_METHOD("get_temp_dir"), &OS::get_temp_dir);
++	// ClassDB::bind_method(D_METHOD("get_unique_id"), &OS::get_unique_id);
+ 
+ 	ClassDB::bind_method(D_METHOD("get_keycode_string", "code"), &OS::get_keycode_string);
+ 	ClassDB::bind_method(D_METHOD("is_keycode_unicode", "code"), &OS::is_keycode_unicode);
+ 	ClassDB::bind_method(D_METHOD("find_keycode_from_string", "string"), &OS::find_keycode_from_string);
+ 
+-	ClassDB::bind_method(D_METHOD("set_use_file_access_save_and_swap", "enabled"), &OS::set_use_file_access_save_and_swap);
++	// ClassDB::bind_method(D_METHOD("set_use_file_access_save_and_swap", "enabled"), &OS::set_use_file_access_save_and_swap);
+ 
+ 	ClassDB::bind_method(D_METHOD("set_thread_name", "name"), &OS::set_thread_name);
+ 	ClassDB::bind_method(D_METHOD("get_thread_caller_id"), &OS::get_thread_caller_id);
+@@ -862,10 +862,10 @@ void OS::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("has_feature", "tag_name"), &OS::has_feature);
+ 	ClassDB::bind_method(D_METHOD("is_sandboxed"), &OS::is_sandboxed);
+ 
+-	ClassDB::bind_method(D_METHOD("request_permission", "name"), &OS::request_permission);
+-	ClassDB::bind_method(D_METHOD("request_permissions"), &OS::request_permissions);
+-	ClassDB::bind_method(D_METHOD("get_granted_permissions"), &OS::get_granted_permissions);
+-	ClassDB::bind_method(D_METHOD("revoke_granted_permissions"), &OS::revoke_granted_permissions);
++	// ClassDB::bind_method(D_METHOD("request_permission", "name"), &OS::request_permission);
++	// ClassDB::bind_method(D_METHOD("request_permissions"), &OS::request_permissions);
++	// ClassDB::bind_method(D_METHOD("get_granted_permissions"), &OS::get_granted_permissions);
++	// ClassDB::bind_method(D_METHOD("revoke_granted_permissions"), &OS::revoke_granted_permissions);
+ 
+ 	ClassDB::bind_method(D_METHOD("add_logger", "logger"), &OS::add_logger);
+ 	ClassDB::bind_method(D_METHOD("remove_logger", "logger"), &OS::remove_logger);
+@@ -1411,7 +1411,7 @@ String Marshalls::base64_to_utf8(const String &p_str) {
+ 
+ void Marshalls::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("variant_to_base64", "variant", "full_objects"), &Marshalls::variant_to_base64, DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("base64_to_variant", "base64_str", "allow_objects"), &Marshalls::base64_to_variant, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("base64_to_variant", "base64_str", "allow_objects"), &Marshalls::base64_to_variant, DEFVAL(false));
+ 
+ 	ClassDB::bind_method(D_METHOD("raw_to_base64", "array"), &Marshalls::raw_to_base64);
+ 	ClassDB::bind_method(D_METHOD("base64_to_raw", "base64_str"), &Marshalls::base64_to_raw);
+diff --git a/core/crypto/crypto.cpp b/core/crypto/crypto.cpp
+index edbfae32d5..7a96f309c0 100644
+--- a/core/crypto/crypto.cpp
++++ b/core/crypto/crypto.cpp
+@@ -43,8 +43,8 @@ CryptoKey *CryptoKey::create(bool p_notify_postinitialize) {
+ }
+ 
+ void CryptoKey::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("save", "path", "public_only"), &CryptoKey::save, DEFVAL(false));
+-	ClassDB::bind_method(D_METHOD("load", "path", "public_only"), &CryptoKey::load, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("save", "path", "public_only"), &CryptoKey::save, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("load", "path", "public_only"), &CryptoKey::load, DEFVAL(false));
+ 	ClassDB::bind_method(D_METHOD("is_public_only"), &CryptoKey::is_public_only);
+ 	ClassDB::bind_method(D_METHOD("save_to_string", "public_only"), &CryptoKey::save_to_string, DEFVAL(false));
+ 	ClassDB::bind_method(D_METHOD("load_from_string", "string_key", "public_only"), &CryptoKey::load_from_string, DEFVAL(false));
+@@ -59,8 +59,8 @@ X509Certificate *X509Certificate::create(bool p_notify_postinitialize) {
+ }
+ 
+ void X509Certificate::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("save", "path"), &X509Certificate::save);
+-	ClassDB::bind_method(D_METHOD("load", "path"), &X509Certificate::load);
++	// ClassDB::bind_method(D_METHOD("save", "path"), &X509Certificate::save);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &X509Certificate::load);
+ 	ClassDB::bind_method(D_METHOD("save_to_string"), &X509Certificate::save_to_string);
+ 	ClassDB::bind_method(D_METHOD("load_from_string", "string"), &X509Certificate::load_from_string);
+ }
+diff --git a/core/extension/gdextension.compat.inc b/core/extension/gdextension.compat.inc
+index 454f2c5d42..3b8e481103 100644
+--- a/core/extension/gdextension.compat.inc
++++ b/core/extension/gdextension.compat.inc
+@@ -45,9 +45,9 @@ void GDExtension::_initialize_library_bind_compat_88418(InitializationLevel p_le
+ }
+ 
+ void GDExtension::_bind_compatibility_methods() {
+-	ClassDB::bind_compatibility_method(D_METHOD("open_library", "path", "entry_symbol"), &GDExtension::_open_library_bind_compat_88418);
+-	ClassDB::bind_compatibility_method(D_METHOD("close_library"), &GDExtension::_close_library_bind_compat_88418);
+-	ClassDB::bind_compatibility_method(D_METHOD("initialize_library", "level"), &GDExtension::_initialize_library_bind_compat_88418);
++	// ClassDB::bind_compatibility_method(D_METHOD("open_library", "path", "entry_symbol"), &GDExtension::_open_library_bind_compat_88418);
++	// ClassDB::bind_compatibility_method(D_METHOD("close_library"), &GDExtension::_close_library_bind_compat_88418);
++	// ClassDB::bind_compatibility_method(D_METHOD("initialize_library", "level"), &GDExtension::_initialize_library_bind_compat_88418);
+ }
+ 
+ #endif // DISABLE_DEPRECATED
+diff --git a/core/extension/gdextension_manager.cpp b/core/extension/gdextension_manager.cpp
+index 7a0b0760b2..01cbc0f432 100644
+--- a/core/extension/gdextension_manager.cpp
++++ b/core/extension/gdextension_manager.cpp
+@@ -484,14 +484,14 @@ GDExtensionManager *GDExtensionManager::get_singleton() {
+ }
+ 
+ void GDExtensionManager::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load_extension", "path"), &GDExtensionManager::load_extension);
+-	ClassDB::bind_method(D_METHOD("load_extension_from_function", "path", "init_func"), &GDExtensionManager::load_extension_from_function);
+-	ClassDB::bind_method(D_METHOD("reload_extension", "path"), &GDExtensionManager::reload_extension);
+-	ClassDB::bind_method(D_METHOD("unload_extension", "path"), &GDExtensionManager::unload_extension);
+-	ClassDB::bind_method(D_METHOD("is_extension_loaded", "path"), &GDExtensionManager::is_extension_loaded);
+-
+-	ClassDB::bind_method(D_METHOD("get_loaded_extensions"), &GDExtensionManager::get_loaded_extensions);
+-	ClassDB::bind_method(D_METHOD("get_extension", "path"), &GDExtensionManager::get_extension);
++	// ClassDB::bind_method(D_METHOD("load_extension", "path"), &GDExtensionManager::load_extension);
++	// ClassDB::bind_method(D_METHOD("load_extension_from_function", "path", "init_func"), &GDExtensionManager::load_extension_from_function);
++	// ClassDB::bind_method(D_METHOD("reload_extension", "path"), &GDExtensionManager::reload_extension);
++	// ClassDB::bind_method(D_METHOD("unload_extension", "path"), &GDExtensionManager::unload_extension);
++	// ClassDB::bind_method(D_METHOD("is_extension_loaded", "path"), &GDExtensionManager::is_extension_loaded);
++
++	// ClassDB::bind_method(D_METHOD("get_loaded_extensions"), &GDExtensionManager::get_loaded_extensions);
++	// ClassDB::bind_method(D_METHOD("get_extension", "path"), &GDExtensionManager::get_extension);
+ 
+ 	BIND_ENUM_CONSTANT(LOAD_STATUS_OK);
+ 	BIND_ENUM_CONSTANT(LOAD_STATUS_FAILED);
+diff --git a/core/io/config_file.cpp b/core/io/config_file.cpp
+index 516adde798..a4b5ae8cb5 100644
+--- a/core/io/config_file.cpp
++++ b/core/io/config_file.cpp
+@@ -321,19 +321,19 @@ void ConfigFile::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("erase_section", "section"), &ConfigFile::erase_section);
+ 	ClassDB::bind_method(D_METHOD("erase_section_key", "section", "key"), &ConfigFile::erase_section_key);
+ 
+-	ClassDB::bind_method(D_METHOD("load", "path"), &ConfigFile::load);
+-	ClassDB::bind_method(D_METHOD("parse", "data"), &ConfigFile::parse);
+-	ClassDB::bind_method(D_METHOD("save", "path"), &ConfigFile::save);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &ConfigFile::load);
++	// ClassDB::bind_method(D_METHOD("parse", "data"), &ConfigFile::parse);
++	// ClassDB::bind_method(D_METHOD("save", "path"), &ConfigFile::save);
+ 
+ 	ClassDB::bind_method(D_METHOD("encode_to_text"), &ConfigFile::encode_to_text);
+ 
+ 	BIND_METHOD_ERR_RETURN_DOC("load", ERR_FILE_CANT_OPEN);
+ 
+-	ClassDB::bind_method(D_METHOD("load_encrypted", "path", "key"), &ConfigFile::load_encrypted);
+-	ClassDB::bind_method(D_METHOD("load_encrypted_pass", "path", "password"), &ConfigFile::load_encrypted_pass);
++	// ClassDB::bind_method(D_METHOD("load_encrypted", "path", "key"), &ConfigFile::load_encrypted);
++	// ClassDB::bind_method(D_METHOD("load_encrypted_pass", "path", "password"), &ConfigFile::load_encrypted_pass);
+ 
+-	ClassDB::bind_method(D_METHOD("save_encrypted", "path", "key"), &ConfigFile::save_encrypted);
+-	ClassDB::bind_method(D_METHOD("save_encrypted_pass", "path", "password"), &ConfigFile::save_encrypted_pass);
++	// ClassDB::bind_method(D_METHOD("save_encrypted", "path", "key"), &ConfigFile::save_encrypted);
++	// ClassDB::bind_method(D_METHOD("save_encrypted_pass", "path", "password"), &ConfigFile::save_encrypted_pass);
+ 
+ 	ClassDB::bind_method(D_METHOD("clear"), &ConfigFile::clear);
+ }
+diff --git a/core/io/dir_access.cpp b/core/io/dir_access.cpp
+index 3968d6013c..2493e82124 100644
+--- a/core/io/dir_access.cpp
++++ b/core/io/dir_access.cpp
+@@ -634,57 +634,57 @@ bool DirAccess::is_equivalent(const String &p_path_a, const String &p_path_b) co
+ }
+ 
+ void DirAccess::_bind_methods() {
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("open", "path"), &DirAccess::_open);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_open_error"), &DirAccess::get_open_error);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("create_temp", "prefix", "keep"), &DirAccess::_create_temp, DEFVAL(""), DEFVAL(false));
+-
+-	ClassDB::bind_method(D_METHOD("list_dir_begin"), &DirAccess::list_dir_begin);
+-	ClassDB::bind_method(D_METHOD("get_next"), &DirAccess::_get_next);
+-	ClassDB::bind_method(D_METHOD("current_is_dir"), &DirAccess::current_is_dir);
+-	ClassDB::bind_method(D_METHOD("list_dir_end"), &DirAccess::list_dir_end);
+-	ClassDB::bind_method(D_METHOD("get_files"), &DirAccess::get_files);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_files_at", "path"), &DirAccess::get_files_at);
+-	ClassDB::bind_method(D_METHOD("get_directories"), &DirAccess::get_directories);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_directories_at", "path"), &DirAccess::get_directories_at);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_count"), &DirAccess::_get_drive_count);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_name", "idx"), &DirAccess::_get_drive_name);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_label", "idx"), &DirAccess::_get_drive_label);
+-	ClassDB::bind_method(D_METHOD("get_current_drive"), &DirAccess::get_current_drive);
+-	ClassDB::bind_method(D_METHOD("change_dir", "to_dir"), &DirAccess::change_dir);
+-	ClassDB::bind_method(D_METHOD("get_current_dir", "include_drive"), &DirAccess::get_current_dir, DEFVAL(true));
+-	ClassDB::bind_method(D_METHOD("make_dir", "path"), &DirAccess::make_dir);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("make_dir_absolute", "path"), &DirAccess::make_dir_absolute);
+-	ClassDB::bind_method(D_METHOD("make_dir_recursive", "path"), &DirAccess::make_dir_recursive);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("make_dir_recursive_absolute", "path"), &DirAccess::make_dir_recursive_absolute);
+-	ClassDB::bind_method(D_METHOD("file_exists", "path"), &DirAccess::file_exists);
+-	ClassDB::bind_method(D_METHOD("dir_exists", "path"), &DirAccess::dir_exists);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("dir_exists_absolute", "path"), &DirAccess::dir_exists_absolute);
+-	ClassDB::bind_method(D_METHOD("get_space_left"), &DirAccess::get_space_left);
+-	ClassDB::bind_method(D_METHOD("copy", "from", "to", "chmod_flags"), &DirAccess::copy, DEFVAL(-1));
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("copy_absolute", "from", "to", "chmod_flags"), &DirAccess::copy_absolute, DEFVAL(-1));
+-	ClassDB::bind_method(D_METHOD("rename", "from", "to"), &DirAccess::rename);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("rename_absolute", "from", "to"), &DirAccess::rename_absolute);
+-	ClassDB::bind_method(D_METHOD("remove", "path"), &DirAccess::remove);
+-	ClassDB::bind_static_method("DirAccess", D_METHOD("remove_absolute", "path"), &DirAccess::remove_absolute);
+-
+-	ClassDB::bind_method(D_METHOD("is_link", "path"), &DirAccess::is_link);
+-	ClassDB::bind_method(D_METHOD("read_link", "path"), &DirAccess::read_link);
+-	ClassDB::bind_method(D_METHOD("create_link", "source", "target"), &DirAccess::create_link);
+-
+-	ClassDB::bind_method(D_METHOD("is_bundle", "path"), &DirAccess::is_bundle);
+-
+-	ClassDB::bind_method(D_METHOD("set_include_navigational", "enable"), &DirAccess::set_include_navigational);
+-	ClassDB::bind_method(D_METHOD("get_include_navigational"), &DirAccess::get_include_navigational);
+-	ClassDB::bind_method(D_METHOD("set_include_hidden", "enable"), &DirAccess::set_include_hidden);
+-	ClassDB::bind_method(D_METHOD("get_include_hidden"), &DirAccess::get_include_hidden);
+-
+-	ClassDB::bind_method(D_METHOD("get_filesystem_type"), &DirAccess::get_filesystem_type);
+-
+-	ClassDB::bind_method(D_METHOD("is_case_sensitive", "path"), &DirAccess::is_case_sensitive);
+-	ClassDB::bind_method(D_METHOD("is_equivalent", "path_a", "path_b"), &DirAccess::is_equivalent);
+-
+-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "include_navigational"), "set_include_navigational", "get_include_navigational");
+-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "include_hidden"), "set_include_hidden", "get_include_hidden");
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("open", "path"), &DirAccess::_open);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_open_error"), &DirAccess::get_open_error);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("create_temp", "prefix", "keep"), &DirAccess::_create_temp, DEFVAL(""), DEFVAL(false));
++
++	// ClassDB::bind_method(D_METHOD("list_dir_begin"), &DirAccess::list_dir_begin);
++	// ClassDB::bind_method(D_METHOD("get_next"), &DirAccess::_get_next);
++	// ClassDB::bind_method(D_METHOD("current_is_dir"), &DirAccess::current_is_dir);
++	// ClassDB::bind_method(D_METHOD("list_dir_end"), &DirAccess::list_dir_end);
++	// ClassDB::bind_method(D_METHOD("get_files"), &DirAccess::get_files);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_files_at", "path"), &DirAccess::get_files_at);
++	// ClassDB::bind_method(D_METHOD("get_directories"), &DirAccess::get_directories);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_directories_at", "path"), &DirAccess::get_directories_at);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_count"), &DirAccess::_get_drive_count);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_name", "idx"), &DirAccess::_get_drive_name);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("get_drive_label", "idx"), &DirAccess::_get_drive_label);
++	// ClassDB::bind_method(D_METHOD("get_current_drive"), &DirAccess::get_current_drive);
++	// ClassDB::bind_method(D_METHOD("change_dir", "to_dir"), &DirAccess::change_dir);
++	// ClassDB::bind_method(D_METHOD("get_current_dir", "include_drive"), &DirAccess::get_current_dir, DEFVAL(true));
++	// ClassDB::bind_method(D_METHOD("make_dir", "path"), &DirAccess::make_dir);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("make_dir_absolute", "path"), &DirAccess::make_dir_absolute);
++	// ClassDB::bind_method(D_METHOD("make_dir_recursive", "path"), &DirAccess::make_dir_recursive);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("make_dir_recursive_absolute", "path"), &DirAccess::make_dir_recursive_absolute);
++	// ClassDB::bind_method(D_METHOD("file_exists", "path"), &DirAccess::file_exists);
++	// ClassDB::bind_method(D_METHOD("dir_exists", "path"), &DirAccess::dir_exists);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("dir_exists_absolute", "path"), &DirAccess::dir_exists_absolute);
++	// ClassDB::bind_method(D_METHOD("get_space_left"), &DirAccess::get_space_left);
++	// ClassDB::bind_method(D_METHOD("copy", "from", "to", "chmod_flags"), &DirAccess::copy, DEFVAL(-1));
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("copy_absolute", "from", "to", "chmod_flags"), &DirAccess::copy_absolute, DEFVAL(-1));
++	// ClassDB::bind_method(D_METHOD("rename", "from", "to"), &DirAccess::rename);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("rename_absolute", "from", "to"), &DirAccess::rename_absolute);
++	// ClassDB::bind_method(D_METHOD("remove", "path"), &DirAccess::remove);
++	// ClassDB::bind_static_method("DirAccess", D_METHOD("remove_absolute", "path"), &DirAccess::remove_absolute);
++
++	// ClassDB::bind_method(D_METHOD("is_link", "path"), &DirAccess::is_link);
++	// ClassDB::bind_method(D_METHOD("read_link", "path"), &DirAccess::read_link);
++	// ClassDB::bind_method(D_METHOD("create_link", "source", "target"), &DirAccess::create_link);
++
++	// ClassDB::bind_method(D_METHOD("is_bundle", "path"), &DirAccess::is_bundle);
++
++	// ClassDB::bind_method(D_METHOD("set_include_navigational", "enable"), &DirAccess::set_include_navigational);
++	// ClassDB::bind_method(D_METHOD("get_include_navigational"), &DirAccess::get_include_navigational);
++	// ClassDB::bind_method(D_METHOD("set_include_hidden", "enable"), &DirAccess::set_include_hidden);
++	// ClassDB::bind_method(D_METHOD("get_include_hidden"), &DirAccess::get_include_hidden);
++
++	// ClassDB::bind_method(D_METHOD("get_filesystem_type"), &DirAccess::get_filesystem_type);
++
++	// ClassDB::bind_method(D_METHOD("is_case_sensitive", "path"), &DirAccess::is_case_sensitive);
++	// ClassDB::bind_method(D_METHOD("is_equivalent", "path_a", "path_b"), &DirAccess::is_equivalent);
++
++	// ADD_PROPERTY(PropertyInfo(Variant::BOOL, "include_navigational"), "set_include_navigational", "get_include_navigational");
++	// ADD_PROPERTY(PropertyInfo(Variant::BOOL, "include_hidden"), "set_include_hidden", "get_include_hidden");
+ }
+ 
+ DirAccess::~DirAccess() {
+diff --git a/core/io/file_access.compat.inc b/core/io/file_access.compat.inc
+index 796c58b4b3..7d98c51e2c 100644
+--- a/core/io/file_access.compat.inc
++++ b/core/io/file_access.compat.inc
+@@ -107,24 +107,24 @@ String FileAccess::get_as_text_bind_compat_110867(bool p_skip_cr) const {
+ }
+ 
+ void FileAccess::_bind_compatibility_methods() {
+-	ClassDB::bind_compatibility_static_method("FileAccess", D_METHOD("open_encrypted", "path", "mode_flags", "key"), &FileAccess::_open_encrypted_bind_compat_98918);
+-	ClassDB::bind_compatibility_static_method("FileAccess", D_METHOD("create_temp", "mode_flags", "prefix", "extension", "keep"), &FileAccess::_create_temp_bind_compat_114053, DEFVAL(""), DEFVAL(""), DEFVAL(false));
+-
+-	ClassDB::bind_compatibility_method(D_METHOD("store_8", "value"), &FileAccess::store_8_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_16", "value"), &FileAccess::store_16_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_32", "value"), &FileAccess::store_32_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_64", "value"), &FileAccess::store_64_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_half", "value"), &FileAccess::store_half_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_float", "value"), &FileAccess::store_float_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_double", "value"), &FileAccess::store_double_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_real", "value"), &FileAccess::store_real_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_buffer", "buffer"), &FileAccess::store_buffer_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_line", "line"), &FileAccess::store_line_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_csv_line", "values", "delim"), &FileAccess::store_csv_line_bind_compat_78289, DEFVAL(","));
+-	ClassDB::bind_compatibility_method(D_METHOD("store_string", "string"), &FileAccess::store_string_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("store_var", "value", "full_objects"), &FileAccess::store_var_bind_compat_78289, DEFVAL(false));
+-	ClassDB::bind_compatibility_method(D_METHOD("store_pascal_string", "string"), &FileAccess::store_pascal_string_bind_compat_78289);
+-	ClassDB::bind_compatibility_method(D_METHOD("get_as_text", "skip_cr"), &FileAccess::get_as_text_bind_compat_110867, DEFVAL(false));
++	// ClassDB::bind_compatibility_static_method("FileAccess", D_METHOD("open_encrypted", "path", "mode_flags", "key"), &FileAccess::_open_encrypted_bind_compat_98918);
++	// ClassDB::bind_compatibility_static_method("FileAccess", D_METHOD("create_temp", "mode_flags", "prefix", "extension", "keep"), &FileAccess::_create_temp_bind_compat_114053, DEFVAL(""), DEFVAL(""), DEFVAL(false));
++
++	// ClassDB::bind_compatibility_method(D_METHOD("store_8", "value"), &FileAccess::store_8_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_16", "value"), &FileAccess::store_16_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_32", "value"), &FileAccess::store_32_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_64", "value"), &FileAccess::store_64_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_half", "value"), &FileAccess::store_half_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_float", "value"), &FileAccess::store_float_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_double", "value"), &FileAccess::store_double_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_real", "value"), &FileAccess::store_real_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_buffer", "buffer"), &FileAccess::store_buffer_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_line", "line"), &FileAccess::store_line_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_csv_line", "values", "delim"), &FileAccess::store_csv_line_bind_compat_78289, DEFVAL(","));
++	// ClassDB::bind_compatibility_method(D_METHOD("store_string", "string"), &FileAccess::store_string_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("store_var", "value", "full_objects"), &FileAccess::store_var_bind_compat_78289, DEFVAL(false));
++	// ClassDB::bind_compatibility_method(D_METHOD("store_pascal_string", "string"), &FileAccess::store_pascal_string_bind_compat_78289);
++	// ClassDB::bind_compatibility_method(D_METHOD("get_as_text", "skip_cr"), &FileAccess::get_as_text_bind_compat_110867, DEFVAL(false));
+ }
+ 
+ #endif // DISABLE_DEPRECATED
+diff --git a/core/io/file_access.cpp b/core/io/file_access.cpp
+index e16e06eb39..0630d7b19c 100644
+--- a/core/io/file_access.cpp
++++ b/core/io/file_access.cpp
+@@ -1013,85 +1013,85 @@ String FileAccess::get_sha256(const String &p_file) {
+ }
+ 
+ void FileAccess::_bind_methods() {
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("open", "path", "flags"), &FileAccess::_open);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("open_encrypted", "path", "mode_flags", "key", "iv"), &FileAccess::open_encrypted, DEFVAL(Vector<uint8_t>()));
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("open_encrypted_with_pass", "path", "mode_flags", "pass"), &FileAccess::open_encrypted_pass);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("open_compressed", "path", "mode_flags", "compression_mode"), &FileAccess::open_compressed, DEFVAL(0));
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_open_error"), &FileAccess::get_open_error);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("create_temp", "mode_flags", "prefix", "extension", "keep"), &FileAccess::_create_temp, DEFVAL(""), DEFVAL(""), DEFVAL(false));
+-
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_file_as_bytes", "path"), &FileAccess::_get_file_as_bytes);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_file_as_string", "path"), &FileAccess::_get_file_as_string);
+-
+-	ClassDB::bind_method(D_METHOD("resize", "length"), &FileAccess::resize);
+-	ClassDB::bind_method(D_METHOD("flush"), &FileAccess::flush);
+-	ClassDB::bind_method(D_METHOD("get_path"), &FileAccess::get_path);
+-	ClassDB::bind_method(D_METHOD("get_path_absolute"), &FileAccess::get_path_absolute);
+-	ClassDB::bind_method(D_METHOD("is_open"), &FileAccess::is_open);
+-	ClassDB::bind_method(D_METHOD("seek", "position"), &FileAccess::seek);
+-	ClassDB::bind_method(D_METHOD("seek_end", "position"), &FileAccess::seek_end, DEFVAL(0));
+-	ClassDB::bind_method(D_METHOD("get_position"), &FileAccess::get_position);
+-	ClassDB::bind_method(D_METHOD("get_length"), &FileAccess::get_length);
+-	ClassDB::bind_method(D_METHOD("eof_reached"), &FileAccess::eof_reached);
+-	ClassDB::bind_method(D_METHOD("get_8"), &FileAccess::get_8);
+-	ClassDB::bind_method(D_METHOD("get_16"), &FileAccess::get_16);
+-	ClassDB::bind_method(D_METHOD("get_32"), &FileAccess::get_32);
+-	ClassDB::bind_method(D_METHOD("get_64"), &FileAccess::get_64);
+-	ClassDB::bind_method(D_METHOD("get_half"), &FileAccess::get_half);
+-	ClassDB::bind_method(D_METHOD("get_float"), &FileAccess::get_float);
+-	ClassDB::bind_method(D_METHOD("get_double"), &FileAccess::get_double);
+-	ClassDB::bind_method(D_METHOD("get_real"), &FileAccess::get_real);
+-	ClassDB::bind_method(D_METHOD("get_buffer", "length"), (Vector<uint8_t> (FileAccess::*)(int64_t) const) & FileAccess::get_buffer);
+-	ClassDB::bind_method(D_METHOD("get_line"), &FileAccess::get_line);
+-	ClassDB::bind_method(D_METHOD("get_csv_line", "delim"), &FileAccess::get_csv_line, DEFVAL(","));
+-	ClassDB::bind_method(D_METHOD("get_as_text"), &FileAccess::get_as_text);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_md5", "path"), &FileAccess::get_md5);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_sha256", "path"), &FileAccess::get_sha256);
+-	ClassDB::bind_method(D_METHOD("is_big_endian"), &FileAccess::is_big_endian);
+-	ClassDB::bind_method(D_METHOD("set_big_endian", "big_endian"), &FileAccess::set_big_endian);
+-	ClassDB::bind_method(D_METHOD("get_error"), &FileAccess::get_error);
+-	ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &FileAccess::get_var, DEFVAL(false));
+-
+-	ClassDB::bind_method(D_METHOD("store_8", "value"), &FileAccess::store_8);
+-	ClassDB::bind_method(D_METHOD("store_16", "value"), &FileAccess::store_16);
+-	ClassDB::bind_method(D_METHOD("store_32", "value"), &FileAccess::store_32);
+-	ClassDB::bind_method(D_METHOD("store_64", "value"), &FileAccess::store_64);
+-	ClassDB::bind_method(D_METHOD("store_half", "value"), &FileAccess::store_half);
+-	ClassDB::bind_method(D_METHOD("store_float", "value"), &FileAccess::store_float);
+-	ClassDB::bind_method(D_METHOD("store_double", "value"), &FileAccess::store_double);
+-	ClassDB::bind_method(D_METHOD("store_real", "value"), &FileAccess::store_real);
+-	ClassDB::bind_method(D_METHOD("store_buffer", "buffer"), (bool (FileAccess::*)(const Vector<uint8_t> &))&FileAccess::store_buffer);
+-	ClassDB::bind_method(D_METHOD("store_line", "line"), &FileAccess::store_line);
+-	ClassDB::bind_method(D_METHOD("store_csv_line", "values", "delim"), &FileAccess::store_csv_line, DEFVAL(","));
+-	ClassDB::bind_method(D_METHOD("store_string", "string"), &FileAccess::store_string);
+-	ClassDB::bind_method(D_METHOD("store_var", "value", "full_objects"), &FileAccess::store_var, DEFVAL(false));
+-
+-	ClassDB::bind_method(D_METHOD("store_pascal_string", "string"), &FileAccess::store_pascal_string);
+-	ClassDB::bind_method(D_METHOD("get_pascal_string"), &FileAccess::get_pascal_string);
+-
+-	ClassDB::bind_method(D_METHOD("close"), &FileAccess::close);
+-
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("file_exists", "path"), &FileAccess::exists);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_modified_time", "file"), &FileAccess::get_modified_time);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_access_time", "file"), &FileAccess::get_access_time);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_size", "file"), &FileAccess::get_size);
+-
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_unix_permissions", "file"), &FileAccess::get_unix_permissions);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("set_unix_permissions", "file", "permissions"), &FileAccess::set_unix_permissions);
+-
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_hidden_attribute", "file"), &FileAccess::get_hidden_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("set_hidden_attribute", "file", "hidden"), &FileAccess::set_hidden_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("set_read_only_attribute", "file", "ro"), &FileAccess::set_read_only_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_read_only_attribute", "file"), &FileAccess::get_read_only_attribute);
+-
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attribute", "file", "attribute_name"), &FileAccess::get_extended_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attribute_string", "file", "attribute_name"), &FileAccess::get_extended_attribute_string);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("set_extended_attribute", "file", "attribute_name", "data"), &FileAccess::set_extended_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("set_extended_attribute_string", "file", "attribute_name", "data"), &FileAccess::set_extended_attribute_string);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("remove_extended_attribute", "file", "attribute_name"), &FileAccess::remove_extended_attribute);
+-	ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attributes_list", "file"), &FileAccess::get_extended_attributes_list);
+-
+-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "big_endian"), "set_big_endian", "is_big_endian");
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("open", "path", "flags"), &FileAccess::_open);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("open_encrypted", "path", "mode_flags", "key", "iv"), &FileAccess::open_encrypted, DEFVAL(Vector<uint8_t>()));
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("open_encrypted_with_pass", "path", "mode_flags", "pass"), &FileAccess::open_encrypted_pass);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("open_compressed", "path", "mode_flags", "compression_mode"), &FileAccess::open_compressed, DEFVAL(0));
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_open_error"), &FileAccess::get_open_error);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("create_temp", "mode_flags", "prefix", "extension", "keep"), &FileAccess::_create_temp, DEFVAL(""), DEFVAL(""), DEFVAL(false));
++
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_file_as_bytes", "path"), &FileAccess::_get_file_as_bytes);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_file_as_string", "path"), &FileAccess::_get_file_as_string);
++
++	// ClassDB::bind_method(D_METHOD("resize", "length"), &FileAccess::resize);
++	// ClassDB::bind_method(D_METHOD("flush"), &FileAccess::flush);
++	// ClassDB::bind_method(D_METHOD("get_path"), &FileAccess::get_path);
++	// ClassDB::bind_method(D_METHOD("get_path_absolute"), &FileAccess::get_path_absolute);
++	// ClassDB::bind_method(D_METHOD("is_open"), &FileAccess::is_open);
++	// ClassDB::bind_method(D_METHOD("seek", "position"), &FileAccess::seek);
++	// ClassDB::bind_method(D_METHOD("seek_end", "position"), &FileAccess::seek_end, DEFVAL(0));
++	// ClassDB::bind_method(D_METHOD("get_position"), &FileAccess::get_position);
++	// ClassDB::bind_method(D_METHOD("get_length"), &FileAccess::get_length);
++	// ClassDB::bind_method(D_METHOD("eof_reached"), &FileAccess::eof_reached);
++	// ClassDB::bind_method(D_METHOD("get_8"), &FileAccess::get_8);
++	// ClassDB::bind_method(D_METHOD("get_16"), &FileAccess::get_16);
++	// ClassDB::bind_method(D_METHOD("get_32"), &FileAccess::get_32);
++	// ClassDB::bind_method(D_METHOD("get_64"), &FileAccess::get_64);
++	// ClassDB::bind_method(D_METHOD("get_half"), &FileAccess::get_half);
++	// ClassDB::bind_method(D_METHOD("get_float"), &FileAccess::get_float);
++	// ClassDB::bind_method(D_METHOD("get_double"), &FileAccess::get_double);
++	// ClassDB::bind_method(D_METHOD("get_real"), &FileAccess::get_real);
++	// ClassDB::bind_method(D_METHOD("get_buffer", "length"), (Vector<uint8_t> (FileAccess::*)(int64_t) const) & FileAccess::get_buffer);
++	// ClassDB::bind_method(D_METHOD("get_line"), &FileAccess::get_line);
++	// ClassDB::bind_method(D_METHOD("get_csv_line", "delim"), &FileAccess::get_csv_line, DEFVAL(","));
++	// ClassDB::bind_method(D_METHOD("get_as_text"), &FileAccess::get_as_text);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_md5", "path"), &FileAccess::get_md5);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_sha256", "path"), &FileAccess::get_sha256);
++	// ClassDB::bind_method(D_METHOD("is_big_endian"), &FileAccess::is_big_endian);
++	// ClassDB::bind_method(D_METHOD("set_big_endian", "big_endian"), &FileAccess::set_big_endian);
++	// ClassDB::bind_method(D_METHOD("get_error"), &FileAccess::get_error);
++	// ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &FileAccess::get_var, DEFVAL(false));
++
++	// ClassDB::bind_method(D_METHOD("store_8", "value"), &FileAccess::store_8);
++	// ClassDB::bind_method(D_METHOD("store_16", "value"), &FileAccess::store_16);
++	// ClassDB::bind_method(D_METHOD("store_32", "value"), &FileAccess::store_32);
++	// ClassDB::bind_method(D_METHOD("store_64", "value"), &FileAccess::store_64);
++	// ClassDB::bind_method(D_METHOD("store_half", "value"), &FileAccess::store_half);
++	// ClassDB::bind_method(D_METHOD("store_float", "value"), &FileAccess::store_float);
++	// ClassDB::bind_method(D_METHOD("store_double", "value"), &FileAccess::store_double);
++	// ClassDB::bind_method(D_METHOD("store_real", "value"), &FileAccess::store_real);
++	// ClassDB::bind_method(D_METHOD("store_buffer", "buffer"), (bool (FileAccess::*)(const Vector<uint8_t> &))&FileAccess::store_buffer);
++	// ClassDB::bind_method(D_METHOD("store_line", "line"), &FileAccess::store_line);
++	// ClassDB::bind_method(D_METHOD("store_csv_line", "values", "delim"), &FileAccess::store_csv_line, DEFVAL(","));
++	// ClassDB::bind_method(D_METHOD("store_string", "string"), &FileAccess::store_string);
++	// ClassDB::bind_method(D_METHOD("store_var", "value", "full_objects"), &FileAccess::store_var, DEFVAL(false));
++
++	// ClassDB::bind_method(D_METHOD("store_pascal_string", "string"), &FileAccess::store_pascal_string);
++	// ClassDB::bind_method(D_METHOD("get_pascal_string"), &FileAccess::get_pascal_string);
++
++	// ClassDB::bind_method(D_METHOD("close"), &FileAccess::close);
++
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("file_exists", "path"), &FileAccess::exists);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_modified_time", "file"), &FileAccess::get_modified_time);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_access_time", "file"), &FileAccess::get_access_time);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_size", "file"), &FileAccess::get_size);
++
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_unix_permissions", "file"), &FileAccess::get_unix_permissions);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("set_unix_permissions", "file", "permissions"), &FileAccess::set_unix_permissions);
++
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_hidden_attribute", "file"), &FileAccess::get_hidden_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("set_hidden_attribute", "file", "hidden"), &FileAccess::set_hidden_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("set_read_only_attribute", "file", "ro"), &FileAccess::set_read_only_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_read_only_attribute", "file"), &FileAccess::get_read_only_attribute);
++
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attribute", "file", "attribute_name"), &FileAccess::get_extended_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attribute_string", "file", "attribute_name"), &FileAccess::get_extended_attribute_string);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("set_extended_attribute", "file", "attribute_name", "data"), &FileAccess::set_extended_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("set_extended_attribute_string", "file", "attribute_name", "data"), &FileAccess::set_extended_attribute_string);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("remove_extended_attribute", "file", "attribute_name"), &FileAccess::remove_extended_attribute);
++	// ClassDB::bind_static_method("FileAccess", D_METHOD("get_extended_attributes_list", "file"), &FileAccess::get_extended_attributes_list);
++
++	// ADD_PROPERTY(PropertyInfo(Variant::BOOL, "big_endian"), "set_big_endian", "is_big_endian");
+ 
+ 	BIND_ENUM_CONSTANT(READ);
+ 	BIND_ENUM_CONSTANT(WRITE);
+diff --git a/core/io/image.compat.inc b/core/io/image.compat.inc
+index 2d57c949d6..385fd42a01 100644
+--- a/core/io/image.compat.inc
++++ b/core/io/image.compat.inc
+@@ -67,7 +67,7 @@ void Image::_bind_compatibility_methods() {
+ 	ClassDB::bind_compatibility_method(D_METHOD("compress", "mode", "source", "astc_format"), &Image::_compress_bind_compat_115003, DEFVAL(COMPRESS_SOURCE_GENERIC), DEFVAL(ASTC_FORMAT_4x4));
+ 	ClassDB::bind_compatibility_method(D_METHOD("compress_from_channels", "mode", "channels", "astc_format"), &Image::_compress_from_channels_bind_compat_115003, DEFVAL(ASTC_FORMAT_4x4));
+ 	ClassDB::bind_compatibility_method(D_METHOD("generate_mipmaps", "renormalize"), &Image::_generate_mipmaps_bind_compat_104289, DEFVAL(false));
+-	ClassDB::bind_compatibility_method(D_METHOD("save_exr", "path", "grayscale"), &Image::_save_exr_bind_compat_117800, DEFVAL(false));
++	// ClassDB::bind_compatibility_method(D_METHOD("save_exr", "path", "grayscale"), &Image::_save_exr_bind_compat_117800, DEFVAL(false));
+ 	ClassDB::bind_compatibility_method(D_METHOD("save_exr_to_buffer", "grayscale"), &Image::_save_exr_to_buffer_bind_compat_117800, DEFVAL(false));
+ }
+ 
+diff --git a/core/io/image.cpp b/core/io/image.cpp
+index 7035dd5ae2..b9b60e8471 100644
+--- a/core/io/image.cpp
++++ b/core/io/image.cpp
+@@ -4000,18 +4000,18 @@ void Image::_bind_methods() {
+ 
+ 	ClassDB::bind_method(D_METHOD("is_empty"), &Image::is_empty);
+ 
+-	ClassDB::bind_method(D_METHOD("load", "path"), &Image::load);
+-	ClassDB::bind_static_method("Image", D_METHOD("load_from_file", "path"), &Image::load_from_file);
+-	ClassDB::bind_method(D_METHOD("save_png", "path"), &Image::save_png);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &Image::load);
++	// ClassDB::bind_static_method("Image", D_METHOD("load_from_file", "path"), &Image::load_from_file);
++	// ClassDB::bind_method(D_METHOD("save_png", "path"), &Image::save_png);
+ 	ClassDB::bind_method(D_METHOD("save_png_to_buffer"), &Image::save_png_to_buffer);
+-	ClassDB::bind_method(D_METHOD("save_jpg", "path", "quality"), &Image::save_jpg, DEFVAL(0.75));
++	// ClassDB::bind_method(D_METHOD("save_jpg", "path", "quality"), &Image::save_jpg, DEFVAL(0.75));
+ 	ClassDB::bind_method(D_METHOD("save_jpg_to_buffer", "quality"), &Image::save_jpg_to_buffer, DEFVAL(0.75));
+-	ClassDB::bind_method(D_METHOD("save_exr", "path", "grayscale", "color_image", "max_linear_value"), &Image::save_exr, DEFVAL(false), DEFVAL(false), DEFVAL(-1.0));
++	// ClassDB::bind_method(D_METHOD("save_exr", "path", "grayscale", "color_image", "max_linear_value"), &Image::save_exr, DEFVAL(false), DEFVAL(false), DEFVAL(-1.0));
+ 	ClassDB::bind_method(D_METHOD("save_exr_to_buffer", "grayscale", "color_image", "max_linear_value"), &Image::save_exr_to_buffer, DEFVAL(false), DEFVAL(false), DEFVAL(-1.0));
+-	ClassDB::bind_method(D_METHOD("save_dds", "path"), &Image::save_dds);
++	// ClassDB::bind_method(D_METHOD("save_dds", "path"), &Image::save_dds);
+ 	ClassDB::bind_method(D_METHOD("save_dds_to_buffer"), &Image::save_dds_to_buffer);
+ 
+-	ClassDB::bind_method(D_METHOD("save_webp", "path", "lossy", "quality"), &Image::save_webp, DEFVAL(false), DEFVAL(0.75f));
++	// ClassDB::bind_method(D_METHOD("save_webp", "path", "lossy", "quality"), &Image::save_webp, DEFVAL(false), DEFVAL(0.75f));
+ 	ClassDB::bind_method(D_METHOD("save_webp_to_buffer", "lossy", "quality"), &Image::save_webp_to_buffer, DEFVAL(false), DEFVAL(0.75f));
+ 
+ 	ClassDB::bind_method(D_METHOD("detect_alpha"), &Image::detect_alpha);
+diff --git a/core/io/ip.cpp b/core/io/ip.cpp
+index 72f1d598e4..e2f8df12a5 100644
+--- a/core/io/ip.cpp
++++ b/core/io/ip.cpp
+@@ -300,16 +300,16 @@ void IP::get_local_addresses(List<IPAddress> *r_addresses) const {
+ }
+ 
+ void IP::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("resolve_hostname", "host", "ip_type"), &IP::resolve_hostname, DEFVAL(IP::TYPE_ANY));
+-	ClassDB::bind_method(D_METHOD("resolve_hostname_addresses", "host", "ip_type"), &IP::resolve_hostname_addresses, DEFVAL(IP::TYPE_ANY));
+-	ClassDB::bind_method(D_METHOD("resolve_hostname_queue_item", "host", "ip_type"), &IP::resolve_hostname_queue_item, DEFVAL(IP::TYPE_ANY));
+-	ClassDB::bind_method(D_METHOD("get_resolve_item_status", "id"), &IP::get_resolve_item_status);
+-	ClassDB::bind_method(D_METHOD("get_resolve_item_address", "id"), &IP::get_resolve_item_address);
+-	ClassDB::bind_method(D_METHOD("get_resolve_item_addresses", "id"), &IP::get_resolve_item_addresses);
+-	ClassDB::bind_method(D_METHOD("erase_resolve_item", "id"), &IP::erase_resolve_item);
+-	ClassDB::bind_method(D_METHOD("get_local_addresses"), &IP::_get_local_addresses);
+-	ClassDB::bind_method(D_METHOD("get_local_interfaces"), &IP::_get_local_interfaces);
+-	ClassDB::bind_method(D_METHOD("clear_cache", "hostname"), &IP::clear_cache, DEFVAL(""));
++	// ClassDB::bind_method(D_METHOD("resolve_hostname", "host", "ip_type"), &IP::resolve_hostname, DEFVAL(IP::TYPE_ANY));
++	// ClassDB::bind_method(D_METHOD("resolve_hostname_addresses", "host", "ip_type"), &IP::resolve_hostname_addresses, DEFVAL(IP::TYPE_ANY));
++	// ClassDB::bind_method(D_METHOD("resolve_hostname_queue_item", "host", "ip_type"), &IP::resolve_hostname_queue_item, DEFVAL(IP::TYPE_ANY));
++	// ClassDB::bind_method(D_METHOD("get_resolve_item_status", "id"), &IP::get_resolve_item_status);
++	// ClassDB::bind_method(D_METHOD("get_resolve_item_address", "id"), &IP::get_resolve_item_address);
++	// ClassDB::bind_method(D_METHOD("get_resolve_item_addresses", "id"), &IP::get_resolve_item_addresses);
++	// ClassDB::bind_method(D_METHOD("erase_resolve_item", "id"), &IP::erase_resolve_item);
++	// ClassDB::bind_method(D_METHOD("get_local_addresses"), &IP::_get_local_addresses);
++	// ClassDB::bind_method(D_METHOD("get_local_interfaces"), &IP::_get_local_interfaces);
++	// ClassDB::bind_method(D_METHOD("clear_cache", "hostname"), &IP::clear_cache, DEFVAL(""));
+ 
+ 	BIND_ENUM_CONSTANT(RESOLVER_STATUS_NONE);
+ 	BIND_ENUM_CONSTANT(RESOLVER_STATUS_WAITING);
+diff --git a/core/io/json.cpp b/core/io/json.cpp
+index 6663afe668..27e32054e3 100644
+--- a/core/io/json.cpp
++++ b/core/io/json.cpp
+@@ -614,7 +614,7 @@ void JSON::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_error_message"), &JSON::get_error_message);
+ 
+ 	ClassDB::bind_static_method("JSON", D_METHOD("from_native", "variant", "full_objects"), &JSON::from_native, DEFVAL(false));
+-	ClassDB::bind_static_method("JSON", D_METHOD("to_native", "json", "allow_objects"), &JSON::to_native, DEFVAL(false));
++	// ClassDB::bind_static_method("JSON", D_METHOD("to_native", "json", "allow_objects"), &JSON::to_native, DEFVAL(false));
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::NIL, "data", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_NIL_IS_VARIANT), "set_data", "get_data"); // Ensures that it can be serialized as binary.
+ }
+diff --git a/core/io/packet_peer.cpp b/core/io/packet_peer.cpp
+index 8a1e62b3a4..9ad1535dd4 100644
+--- a/core/io/packet_peer.cpp
++++ b/core/io/packet_peer.cpp
+@@ -131,7 +131,7 @@ Error PacketPeer::_get_packet_error() const {
+ }
+ 
+ void PacketPeer::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &PacketPeer::_bnd_get_var, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &PacketPeer::_bnd_get_var, DEFVAL(false));
+ 	ClassDB::bind_method(D_METHOD("put_var", "var", "full_objects"), &PacketPeer::put_var, DEFVAL(false));
+ 
+ 	ClassDB::bind_method(D_METHOD("get_packet"), &PacketPeer::_get_packet);
+diff --git a/core/io/resource.cpp b/core/io/resource.cpp
+index 0aaa75c331..c7e642b7c9 100644
+--- a/core/io/resource.cpp
++++ b/core/io/resource.cpp
+@@ -731,10 +731,10 @@ String Resource::get_id_for_path(const String &p_referrer_path) const {
+ }
+ 
+ void Resource::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("set_path", "path"), &Resource::_set_path);
+-	ClassDB::bind_method(D_METHOD("take_over_path", "path"), &Resource::_take_over_path);
++	// ClassDB::bind_method(D_METHOD("set_path", "path"), &Resource::_set_path);
++	// ClassDB::bind_method(D_METHOD("take_over_path", "path"), &Resource::_take_over_path);
+ 	ClassDB::bind_method(D_METHOD("get_path"), &Resource::get_path);
+-	ClassDB::bind_method(D_METHOD("set_path_cache", "path"), &Resource::set_path_cache);
++	// ClassDB::bind_method(D_METHOD("set_path_cache", "path"), &Resource::set_path_cache);
+ 	ClassDB::bind_method(D_METHOD("set_name", "name"), &Resource::set_name);
+ 	ClassDB::bind_method(D_METHOD("get_name"), &Resource::get_name);
+ 	ClassDB::bind_method(D_METHOD("get_rid"), &Resource::get_rid);
+@@ -772,7 +772,7 @@ void Resource::_bind_methods() {
+ 
+ 	ADD_GROUP("Resource", "resource_");
+ 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "resource_local_to_scene"), "set_local_to_scene", "is_local_to_scene");
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "resource_path", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_EDITOR), "set_path", "get_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "resource_path", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_EDITOR), "set_path", "get_path");
+ 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "resource_name"), "set_name", "get_name");
+ 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "resource_scene_unique_id", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "set_scene_unique_id", "get_scene_unique_id");
+ 
+diff --git a/core/io/resource_uid.cpp b/core/io/resource_uid.cpp
+index d7a7170330..16003f7157 100644
+--- a/core/io/resource_uid.cpp
++++ b/core/io/resource_uid.cpp
+@@ -444,7 +444,7 @@ void ResourceUID::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("text_to_id", "text_id"), &ResourceUID::text_to_id);
+ 
+ 	ClassDB::bind_method(D_METHOD("create_id"), &ResourceUID::create_id);
+-	ClassDB::bind_method(D_METHOD("create_id_for_path", "path"), &ResourceUID::create_id_for_path);
++	// ClassDB::bind_method(D_METHOD("create_id_for_path", "path"), &ResourceUID::create_id_for_path);
+ 
+ 	ClassDB::bind_method(D_METHOD("has_id", "id"), &ResourceUID::has_id);
+ 	ClassDB::bind_method(D_METHOD("add_id", "id", "path"), &ResourceUID::add_id);
+@@ -453,8 +453,8 @@ void ResourceUID::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("remove_id", "id"), &ResourceUID::remove_id);
+ 
+ 	ClassDB::bind_static_method("ResourceUID", D_METHOD("uid_to_path", "uid"), &ResourceUID::uid_to_path);
+-	ClassDB::bind_static_method("ResourceUID", D_METHOD("path_to_uid", "path"), &ResourceUID::path_to_uid);
+-	ClassDB::bind_static_method("ResourceUID", D_METHOD("ensure_path", "path_or_uid"), &ResourceUID::ensure_path);
++	// ClassDB::bind_static_method("ResourceUID", D_METHOD("path_to_uid", "path"), &ResourceUID::path_to_uid);
++	// ClassDB::bind_static_method("ResourceUID", D_METHOD("ensure_path", "path_or_uid"), &ResourceUID::ensure_path);
+ 
+ 	BIND_CONSTANT(INVALID_ID)
+ }
+diff --git a/core/io/stream_peer.cpp b/core/io/stream_peer.cpp
+index 61db814457..4edb17937e 100644
+--- a/core/io/stream_peer.cpp
++++ b/core/io/stream_peer.cpp
+@@ -442,7 +442,7 @@ void StreamPeer::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_double"), &StreamPeer::get_double);
+ 	ClassDB::bind_method(D_METHOD("get_string", "bytes"), &StreamPeer::get_string, DEFVAL(-1));
+ 	ClassDB::bind_method(D_METHOD("get_utf8_string", "bytes"), &StreamPeer::get_utf8_string, DEFVAL(-1));
+-	ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &StreamPeer::get_var, DEFVAL(false));
++	// ClassDB::bind_method(D_METHOD("get_var", "allow_objects"), &StreamPeer::get_var, DEFVAL(false));
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "big_endian"), "set_big_endian", "is_big_endian_enabled");
+ }
+diff --git a/core/io/xml_parser.cpp b/core/io/xml_parser.cpp
+index 93a1b86e20..63c74f96e3 100644
+--- a/core/io/xml_parser.cpp
++++ b/core/io/xml_parser.cpp
+@@ -362,7 +362,7 @@ void XMLParser::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_current_line"), &XMLParser::get_current_line);
+ 	ClassDB::bind_method(D_METHOD("skip_section"), &XMLParser::skip_section);
+ 	ClassDB::bind_method(D_METHOD("seek", "position"), &XMLParser::seek);
+-	ClassDB::bind_method(D_METHOD("open", "file"), &XMLParser::open);
++	// ClassDB::bind_method(D_METHOD("open", "file"), &XMLParser::open);
+ 	ClassDB::bind_method(D_METHOD("open_buffer", "buffer"), &XMLParser::open_buffer);
+ 
+ 	BIND_ENUM_CONSTANT(NODE_NONE);
+diff --git a/core/register_core_types.cpp b/core/register_core_types.cpp
+index e6f64c7fbd..53fbe12981 100644
+--- a/core/register_core_types.cpp
++++ b/core/register_core_types.cpp
+@@ -215,22 +215,22 @@ void register_core_types() {
+ 	GDREGISTER_CLASS(StreamPeerExtension);
+ 	GDREGISTER_CLASS(StreamPeerBuffer);
+ 	GDREGISTER_CLASS(StreamPeerGZIP);
+-	GDREGISTER_CLASS(StreamPeerTCP);
+-	GDREGISTER_CLASS(TCPServer);
++	// GDREGISTER_CLASS(StreamPeerTCP);
++	// GDREGISTER_CLASS(TCPServer);
+ 
+ 	// IPC using UNIX domain sockets.
+-	GDREGISTER_CLASS(StreamPeerUDS);
+-	GDREGISTER_CLASS(UDSServer);
++	// GDREGISTER_CLASS(StreamPeerUDS);
++	// GDREGISTER_CLASS(UDSServer);
+ 
+ 	GDREGISTER_ABSTRACT_CLASS(PacketPeer);
+ 	GDREGISTER_CLASS(PacketPeerExtension);
+ 	GDREGISTER_CLASS(PacketPeerStream);
+-	GDREGISTER_CLASS(PacketPeerUDP);
+-	GDREGISTER_CLASS(UDPServer);
++	// GDREGISTER_CLASS(PacketPeerUDP);
++	// GDREGISTER_CLASS(UDPServer);
+ 
+ 	GDREGISTER_ABSTRACT_CLASS(WorkerThreadPool);
+ 
+-	ClassDB::register_custom_instance_class<HTTPClient>();
++	// ClassDB::register_custom_instance_class<HTTPClient>();
+ 
+ 	// Crypto
+ 	GDREGISTER_CLASS(HashingContext);
+@@ -240,9 +240,9 @@ void register_core_types() {
+ 	GDREGISTER_ABSTRACT_CLASS(TLSOptions);
+ 	ClassDB::register_custom_instance_class<HMACContext>();
+ 	ClassDB::register_custom_instance_class<Crypto>();
+-	ClassDB::register_custom_instance_class<StreamPeerTLS>();
+-	ClassDB::register_custom_instance_class<PacketPeerDTLS>();
+-	ClassDB::register_custom_instance_class<DTLSServer>();
++	// ClassDB::register_custom_instance_class<StreamPeerTLS>();
++	// ClassDB::register_custom_instance_class<PacketPeerDTLS>();
++	// ClassDB::register_custom_instance_class<DTLSServer>();
+ 
+ 	if constexpr (GD_IS_CLASS_ENABLED(Crypto)) {
+ 		resource_format_saver_crypto.instantiate();
+@@ -267,8 +267,8 @@ void register_core_types() {
+ 	GDREGISTER_CLASS(UndoRedo);
+ 	GDREGISTER_CLASS(TriangleMesh);
+ 
+-	GDREGISTER_ABSTRACT_CLASS(FileAccess);
+-	GDREGISTER_ABSTRACT_CLASS(DirAccess);
++	// GDREGISTER_ABSTRACT_CLASS(FileAccess);
++	// GDREGISTER_ABSTRACT_CLASS(DirAccess);
+ 	GDREGISTER_CLASS(CoreBind::Thread);
+ 	GDREGISTER_CLASS(CoreBind::Mutex);
+ 	GDREGISTER_CLASS(CoreBind::Semaphore);
+@@ -281,7 +281,7 @@ void register_core_types() {
+ 
+ 	GDREGISTER_CLASS(ConfigFile);
+ 
+-	GDREGISTER_CLASS(PCKPacker);
++	// GDREGISTER_CLASS(PCKPacker);
+ 
+ 	GDREGISTER_CLASS(AStar3D);
+ 	GDREGISTER_CLASS(AStar2D);
+@@ -297,11 +297,11 @@ void register_core_types() {
+ 	GDREGISTER_CLASS(ImageFormatLoaderExtension);
+ 	GDREGISTER_ABSTRACT_CLASS(ResourceImporter);
+ 
+-	GDREGISTER_CLASS(GDExtension);
++	// GDREGISTER_CLASS(GDExtension);
+ 
+ 	GDREGISTER_ABSTRACT_CLASS(GodotInstance);
+ 
+-	GDREGISTER_ABSTRACT_CLASS(GDExtensionManager);
++	// GDREGISTER_ABSTRACT_CLASS(GDExtensionManager);
+ 
+ 	GDREGISTER_ABSTRACT_CLASS(ResourceUID);
+ 
+@@ -319,11 +319,11 @@ void register_core_types() {
+ 		ResourceLoader::add_resource_format_loader(resource_loader_gdextension);
+ 	}
+ 
+-	GDREGISTER_ABSTRACT_CLASS(IP);
++	// GDREGISTER_ABSTRACT_CLASS(IP);
+ 	GDREGISTER_CLASS(CoreBind::Geometry2D);
+ 	GDREGISTER_CLASS(CoreBind::Geometry3D);
+-	GDREGISTER_CLASS(CoreBind::ResourceLoader);
+-	GDREGISTER_CLASS(CoreBind::ResourceSaver);
++	// GDREGISTER_CLASS(CoreBind::ResourceLoader);
++	// GDREGISTER_CLASS(CoreBind::ResourceSaver);
+ 	GDREGISTER_CLASS(CoreBind::OS);
+ 	GDREGISTER_CLASS(CoreBind::Engine);
+ 	GDREGISTER_CLASS(CoreBind::Special::ClassDB);
+@@ -334,7 +334,7 @@ void register_core_types() {
+ 	GDREGISTER_ABSTRACT_CLASS(Input);
+ 	GDREGISTER_CLASS(InputMap);
+ 	GDREGISTER_CLASS(Expression);
+-	GDREGISTER_CLASS(ProjectSettings);
++	// GDREGISTER_CLASS(ProjectSettings);
+ 
+ 	ip = IP::create();
+ 
+@@ -370,7 +370,7 @@ void register_core_settings() {
+ 
+ void register_early_core_singletons() {
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Engine", CoreBind::Engine::get_singleton()));
+-	Engine::get_singleton()->add_singleton(Engine::Singleton("ProjectSettings", ProjectSettings::get_singleton()));
++	// Engine::get_singleton()->add_singleton(Engine::Singleton("ProjectSettings", ProjectSettings::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("OS", CoreBind::OS::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Time", Time::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("ClassDB", _classdb));
+@@ -379,17 +379,17 @@ void register_early_core_singletons() {
+ void register_core_singletons() {
+ 	OS::get_singleton()->benchmark_begin_measure("Core", "Register Singletons");
+ 
+-	Engine::get_singleton()->add_singleton(Engine::Singleton("IP", IP::get_singleton(), "IP"));
++	// Engine::get_singleton()->add_singleton(Engine::Singleton("IP", IP::get_singleton(), "IP"));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Geometry2D", CoreBind::Geometry2D::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Geometry3D", CoreBind::Geometry3D::get_singleton()));
+-	Engine::get_singleton()->add_singleton(Engine::Singleton("ResourceLoader", CoreBind::ResourceLoader::get_singleton()));
+-	Engine::get_singleton()->add_singleton(Engine::Singleton("ResourceSaver", CoreBind::ResourceSaver::get_singleton()));
++	// Engine::get_singleton()->add_singleton(Engine::Singleton("ResourceLoader", CoreBind::ResourceLoader::get_singleton()));
++	// Engine::get_singleton()->add_singleton(Engine::Singleton("ResourceSaver", CoreBind::ResourceSaver::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Marshalls", CoreBind::Marshalls::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("TranslationServer", TranslationServer::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("Input", Input::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("InputMap", InputMap::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("EngineDebugger", CoreBind::EngineDebugger::get_singleton()));
+-	Engine::get_singleton()->add_singleton(Engine::Singleton("GDExtensionManager", GDExtensionManager::get_singleton()));
++	// Engine::get_singleton()->add_singleton(Engine::Singleton("GDExtensionManager", GDExtensionManager::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("ResourceUID", ResourceUID::get_singleton()));
+ 	Engine::get_singleton()->add_singleton(Engine::Singleton("WorkerThreadPool", worker_thread_pool));
+ 
+diff --git a/core/variant/variant_call.cpp b/core/variant/variant_call.cpp
+index 02dec0be1c..9bd8dbb515 100644
+--- a/core/variant/variant_call.cpp
++++ b/core/variant/variant_call.cpp
+@@ -2760,9 +2760,9 @@ static void _register_variant_builtin_methods_array() {
+ 	bind_function(PackedByteArray, decode_half, _VariantCall::func_PackedByteArray_decode_half, sarray("byte_offset"), varray());
+ 	bind_function(PackedByteArray, decode_float, _VariantCall::func_PackedByteArray_decode_float, sarray("byte_offset"), varray());
+ 	bind_function(PackedByteArray, decode_double, _VariantCall::func_PackedByteArray_decode_double, sarray("byte_offset"), varray());
+-	bind_function(PackedByteArray, has_encoded_var, _VariantCall::func_PackedByteArray_has_encoded_var, sarray("byte_offset", "allow_objects"), varray(false));
+-	bind_function(PackedByteArray, decode_var, _VariantCall::func_PackedByteArray_decode_var, sarray("byte_offset", "allow_objects"), varray(false));
+-	bind_function(PackedByteArray, decode_var_size, _VariantCall::func_PackedByteArray_decode_var_size, sarray("byte_offset", "allow_objects"), varray(false));
++	// bind_function(PackedByteArray, has_encoded_var, _VariantCall::func_PackedByteArray_has_encoded_var, sarray("byte_offset", "allow_objects"), varray(false));
++	// bind_function(PackedByteArray, decode_var, _VariantCall::func_PackedByteArray_decode_var, sarray("byte_offset", "allow_objects"), varray(false));
++	// bind_function(PackedByteArray, decode_var_size, _VariantCall::func_PackedByteArray_decode_var_size, sarray("byte_offset", "allow_objects"), varray(false));
+ 
+ 	bind_function(PackedByteArray, to_int32_array, _VariantCall::func_PackedByteArray_decode_s32_array, sarray(), varray());
+ 	bind_function(PackedByteArray, to_int64_array, _VariantCall::func_PackedByteArray_decode_s64_array, sarray(), varray());
+diff --git a/core/variant/variant_utility.cpp b/core/variant/variant_utility.cpp
+index 3d4546108c..5febdf2813 100644
+--- a/core/variant/variant_utility.cpp
++++ b/core/variant/variant_utility.cpp
+@@ -1762,17 +1762,17 @@ void Variant::_register_variant_utility_functions() {
+ 	FUNCBINDVARARGV(push_warning, sarray(), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+ 	FUNCBINDR(var_to_str, sarray("variable"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+-	FUNCBINDR(str_to_var, sarray("string"), Variant::UTILITY_FUNC_TYPE_GENERAL);
++	// FUNCBINDR(str_to_var, sarray("string"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+ 	FUNCBINDR(var_to_bytes, sarray("variable"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 	FUNCBINDR(bytes_to_var, sarray("bytes"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+ 	FUNCBINDR(var_to_bytes_with_objects, sarray("variable"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+-	FUNCBINDR(bytes_to_var_with_objects, sarray("bytes"), Variant::UTILITY_FUNC_TYPE_GENERAL);
++	// FUNCBINDR(bytes_to_var_with_objects, sarray("bytes"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+ 	FUNCBINDR(hash, sarray("variable"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+-	FUNCBINDR(instance_from_id, sarray("instance_id"), Variant::UTILITY_FUNC_TYPE_GENERAL);
++	// FUNCBINDR(instance_from_id, sarray("instance_id"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 	FUNCBINDR(is_instance_id_valid, sarray("id"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 	FUNCBINDR(is_instance_valid, sarray("instance"), Variant::UTILITY_FUNC_TYPE_GENERAL);
+ 
+diff --git a/modules/gdscript/gdscript_parser.cpp b/modules/gdscript/gdscript_parser.cpp
+index fab86a283f..0d68d665bf 100644
+--- a/modules/gdscript/gdscript_parser.cpp
++++ b/modules/gdscript/gdscript_parser.cpp
+@@ -1019,16 +1019,10 @@ void GDScriptParser::parse_extends() {
+ 	int chain_index = 0;
+ 
+ 	if (match(GDScriptTokenizer::Token::LITERAL)) {
+-		if (previous.literal.get_type() != Variant::STRING) {
+-			push_error(vformat(R"(Only strings or identifiers can be used after "extends", found "%s" instead.)", Variant::get_type_name(previous.literal.get_type())));
+-		}
+-		current_class->extends_path = previous.literal;
+-
+-		if (!match(GDScriptTokenizer::Token::PERIOD)) {
+-			current_class->extends_end_line = previous.end_line;
+-			current_class->extends_end_column = previous.end_column;
+-			return;
+-		}
++		push_error("File-based inheritance is disabled in the playground.");
++		current_class->extends_end_line = previous.end_line;
++		current_class->extends_end_column = previous.end_column;
++		return;
+ 	}
+ 
+ 	make_completion_context(COMPLETION_INHERIT_TYPE, current_class, chain_index++);
+@@ -4325,7 +4319,7 @@ GDScriptParser::ParseRule *GDScriptParser::get_rule(GDScriptTokenizer::Token::Ty
+ 		{ nullptr,                                          &GDScriptParser::parse_binary_operator,      	PREC_CONTENT_TEST }, // TK_IN,
+ 		{ nullptr,                                          &GDScriptParser::parse_type_test,            	PREC_TYPE_TEST }, // IS,
+ 		{ nullptr,                                          nullptr,                                        PREC_NONE }, // NAMESPACE,
+-		{ &GDScriptParser::parse_preload,					nullptr,                                        PREC_NONE }, // PRELOAD,
++		{ nullptr,                                          nullptr,                                        PREC_NONE }, // PRELOAD,
+ 		{ &GDScriptParser::parse_self,                   	nullptr,                                        PREC_NONE }, // SELF,
+ 		{ nullptr,                                          nullptr,                                        PREC_NONE }, // SIGNAL,
+ 		{ nullptr,                                          nullptr,                                        PREC_NONE }, // STATIC,
+diff --git a/modules/gdscript/gdscript_utility_functions.cpp b/modules/gdscript/gdscript_utility_functions.cpp
+index 3de2a4c778..57e02223e8 100644
+--- a/modules/gdscript/gdscript_utility_functions.cpp
++++ b/modules/gdscript/gdscript_utility_functions.cpp
+@@ -577,10 +577,10 @@ void GDScriptUtilityFunctions::register_functions() {
+ 	REGISTER_FUNC( _char,          true,  RET(STRING),        ARGS( ARG("code", INT)                ), false, varray(     ));
+ 	REGISTER_FUNC( ord,            true,  RET(INT),           ARGS( ARG("char", STRING)             ), false, varray(     ));
+ 	REGISTER_FUNC( range,          false, RET(ARRAY),         NOARGS,                                  true,  varray(     ));
+-	REGISTER_FUNC( load,           false, RETCLS("Resource"), ARGS( ARG("path", STRING)             ), false, varray(     ));
++	// REGISTER_FUNC( load,           false, RETCLS("Resource"), ARGS( ARG("path", STRING)             ), false, varray(     ));
+ #ifndef DISABLE_DEPRECATED
+ 	REGISTER_FUNC( inst_to_dict,   false, RET(DICTIONARY),    ARGS( ARG("instance", OBJECT)         ), false, varray(     ));
+-	REGISTER_FUNC( dict_to_inst,   false, RET(OBJECT),        ARGS( ARG("dictionary", DICTIONARY)   ), false, varray(     ));
++	// REGISTER_FUNC( dict_to_inst,   false, RET(OBJECT),        ARGS( ARG("dictionary", DICTIONARY)   ), false, varray(     ));
+ 	REGISTER_FUNC( Color8,         true,  RET(COLOR),         ARGS( ARG("r8", INT), ARG("g8", INT),
+ 																	ARG("b8", INT), ARG("a8", INT)  ), false, varray( 255 ));
+ #endif // DISABLE_DEPRECATED
+diff --git a/scene/gui/link_button.cpp b/scene/gui/link_button.cpp
+index d6ab570e41..edf3ea573c 100644
+--- a/scene/gui/link_button.cpp
++++ b/scene/gui/link_button.cpp
+@@ -343,7 +343,7 @@ void LinkButton::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_text_direction"), &LinkButton::get_text_direction);
+ 	ClassDB::bind_method(D_METHOD("set_language", "language"), &LinkButton::set_language);
+ 	ClassDB::bind_method(D_METHOD("get_language"), &LinkButton::get_language);
+-	ClassDB::bind_method(D_METHOD("set_uri", "uri"), &LinkButton::set_uri);
++	// ClassDB::bind_method(D_METHOD("set_uri", "uri"), &LinkButton::set_uri);
+ 	ClassDB::bind_method(D_METHOD("get_uri"), &LinkButton::get_uri);
+ 	ClassDB::bind_method(D_METHOD("set_underline_mode", "underline_mode"), &LinkButton::set_underline_mode);
+ 	ClassDB::bind_method(D_METHOD("get_underline_mode"), &LinkButton::get_underline_mode);
+@@ -358,7 +358,7 @@ void LinkButton::_bind_methods() {
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "text"), "set_text", "get_text");
+ 	ADD_PROPERTY(PropertyInfo(Variant::INT, "underline", PROPERTY_HINT_ENUM, "Always,On Hover,Never"), "set_underline_mode", "get_underline_mode");
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "uri"), "set_uri", "get_uri");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "uri"), "set_uri", "get_uri");
+ 
+ 	ADD_GROUP("Text Behavior", "");
+ 	ADD_PROPERTY(PropertyInfo(Variant::INT, "text_overrun_behavior", PROPERTY_HINT_ENUM, "Trim Nothing,Trim Characters,Trim Words,Ellipsis (6+ Characters),Word Ellipsis (6+ Characters),Ellipsis (Always),Word Ellipsis (Always)"), "set_text_overrun_behavior", "get_text_overrun_behavior");
+diff --git a/scene/main/node.cpp b/scene/main/node.cpp
+index e52a1a1112..2ef8c8b5aa 100644
+--- a/scene/main/node.cpp
++++ b/scene/main/node.cpp
+@@ -3838,7 +3838,7 @@ void Node::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("print_tree_pretty"), &Node::print_tree_pretty);
+ 	ClassDB::bind_method(D_METHOD("get_tree_string"), &Node::get_tree_string);
+ 	ClassDB::bind_method(D_METHOD("get_tree_string_pretty"), &Node::get_tree_string_pretty);
+-	ClassDB::bind_method(D_METHOD("set_scene_file_path", "scene_file_path"), &Node::set_scene_file_path);
++	// ClassDB::bind_method(D_METHOD("set_scene_file_path", "scene_file_path"), &Node::set_scene_file_path);
+ 	ClassDB::bind_method(D_METHOD("get_scene_file_path"), &Node::get_scene_file_path);
+ 	ClassDB::bind_method(D_METHOD("propagate_notification", "what"), &Node::propagate_notification);
+ 	ClassDB::bind_method(D_METHOD("propagate_call", "method", "args", "parent_first"), &Node::propagate_call, DEFVAL(Array()), DEFVAL(false));
+@@ -4080,7 +4080,7 @@ void Node::_bind_methods() {
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "name", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "set_name", "get_name");
+ 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "unique_name_in_owner", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_unique_name_in_owner", "is_unique_name_in_owner");
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "scene_file_path", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "set_scene_file_path", "get_scene_file_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "scene_file_path", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "set_scene_file_path", "get_scene_file_path");
+ 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "owner", PROPERTY_HINT_RESOURCE_TYPE, Node::get_class_static(), PROPERTY_USAGE_NONE), "set_owner", "get_owner");
+ 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "multiplayer", PROPERTY_HINT_RESOURCE_TYPE, MultiplayerAPI::get_class_static(), PROPERTY_USAGE_NONE), "", "get_multiplayer");
+ 
+diff --git a/scene/main/scene_tree.cpp b/scene/main/scene_tree.cpp
+index b755ff4296..74f81e1b7d 100644
+--- a/scene/main/scene_tree.cpp
++++ b/scene/main/scene_tree.cpp
+@@ -1980,11 +1980,11 @@ void SceneTree::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("set_current_scene", "child_node"), &SceneTree::set_current_scene);
+ 	ClassDB::bind_method(D_METHOD("get_current_scene"), &SceneTree::get_current_scene);
+ 
+-	ClassDB::bind_method(D_METHOD("change_scene_to_file", "path"), &SceneTree::change_scene_to_file);
++	// ClassDB::bind_method(D_METHOD("change_scene_to_file", "path"), &SceneTree::change_scene_to_file);
+ 	ClassDB::bind_method(D_METHOD("change_scene_to_packed", "packed_scene"), &SceneTree::change_scene_to_packed);
+ 	ClassDB::bind_method(D_METHOD("change_scene_to_node", "node"), &SceneTree::change_scene_to_node);
+ 
+-	ClassDB::bind_method(D_METHOD("reload_current_scene"), &SceneTree::reload_current_scene);
++	// ClassDB::bind_method(D_METHOD("reload_current_scene"), &SceneTree::reload_current_scene);
+ 	ClassDB::bind_method(D_METHOD("unload_current_scene"), &SceneTree::unload_current_scene);
+ 
+ 	ClassDB::bind_method(D_METHOD("set_multiplayer", "multiplayer", "root_path"), &SceneTree::set_multiplayer, DEFVAL(NodePath()));
+diff --git a/scene/register_scene_types.cpp b/scene/register_scene_types.cpp
+index d044133279..5ec39d9a9c 100644
+--- a/scene/register_scene_types.cpp
++++ b/scene/register_scene_types.cpp
+@@ -470,7 +470,7 @@ void register_scene_types() {
+ 	GDREGISTER_ABSTRACT_CLASS(MultiplayerAPI);
+ 	GDREGISTER_VIRTUAL_CLASS(MultiplayerAPIExtension);
+ 
+-	GDREGISTER_CLASS(HTTPRequest);
++	// GDREGISTER_CLASS(HTTPRequest);
+ 	GDREGISTER_CLASS(Timer);
+ 	GDREGISTER_CLASS(CanvasLayer);
+ 	GDREGISTER_CLASS(ResourcePreloader);
+@@ -542,7 +542,7 @@ void register_scene_types() {
+ 	GDREGISTER_CLASS(AcceptDialog);
+ 	GDREGISTER_CLASS(ConfirmationDialog);
+ 
+-	GDREGISTER_CLASS(FileDialog);
++	// GDREGISTER_CLASS(FileDialog);
+ 
+ 	GDREGISTER_CLASS(PopupMenu);
+ 	GDREGISTER_CLASS(Tree);
+@@ -559,7 +559,7 @@ void register_scene_types() {
+ 	GDREGISTER_CLASS(SpinBox);
+ 	GDREGISTER_CLASS(ColorPicker);
+ 	GDREGISTER_CLASS(ColorPickerButton);
+-	GDREGISTER_CLASS(RichTextLabel);
++	// GDREGISTER_CLASS(RichTextLabel);
+ 	GDREGISTER_CLASS(RichTextEffect);
+ 	GDREGISTER_CLASS(CharFXTransform);
+ 
+diff --git a/scene/resources/audio/audio_stream_wav.cpp b/scene/resources/audio/audio_stream_wav.cpp
+index ec5125deba..c94b9d1747 100644
+--- a/scene/resources/audio/audio_stream_wav.cpp
++++ b/scene/resources/audio/audio_stream_wav.cpp
+@@ -1231,7 +1231,7 @@ Ref<AudioStreamWAV> AudioStreamWAV::load_from_file(const String &p_path, const D
+ 
+ void AudioStreamWAV::_bind_methods() {
+ 	ClassDB::bind_static_method("AudioStreamWAV", D_METHOD("load_from_buffer", "stream_data", "options"), &AudioStreamWAV::load_from_buffer, DEFVAL(Dictionary()));
+-	ClassDB::bind_static_method("AudioStreamWAV", D_METHOD("load_from_file", "path", "options"), &AudioStreamWAV::load_from_file, DEFVAL(Dictionary()));
++	// ClassDB::bind_static_method("AudioStreamWAV", D_METHOD("load_from_file", "path", "options"), &AudioStreamWAV::load_from_file, DEFVAL(Dictionary()));
+ 
+ 	ClassDB::bind_method(D_METHOD("set_data", "data"), &AudioStreamWAV::set_data);
+ 	ClassDB::bind_method(D_METHOD("get_data"), &AudioStreamWAV::get_data);
+@@ -1257,7 +1257,7 @@ void AudioStreamWAV::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("set_tags", "tags"), &AudioStreamWAV::set_tags);
+ 	ClassDB::bind_method(D_METHOD("get_tags"), &AudioStreamWAV::get_tags);
+ 
+-	ClassDB::bind_method(D_METHOD("save_to_wav", "path"), &AudioStreamWAV::save_to_wav);
++	// ClassDB::bind_method(D_METHOD("save_to_wav", "path"), &AudioStreamWAV::save_to_wav);
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::PACKED_BYTE_ARRAY, "data", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_data", "get_data");
+ 	ADD_PROPERTY(PropertyInfo(Variant::INT, "format", PROPERTY_HINT_ENUM, "8-Bit,16-Bit,IMA ADPCM,Quite OK Audio"), "set_format", "get_format");
+diff --git a/scene/resources/compressed_texture.cpp b/scene/resources/compressed_texture.cpp
+index 5db54a3f33..828b247794 100644
+--- a/scene/resources/compressed_texture.cpp
++++ b/scene/resources/compressed_texture.cpp
+@@ -417,10 +417,10 @@ Ref<Image> CompressedTexture2D::load_image_from_file(Ref<FileAccess> f) {
+ }
+ 
+ void CompressedTexture2D::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTexture2D::load);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTexture2D::load);
+ 	ClassDB::bind_method(D_METHOD("get_load_path"), &CompressedTexture2D::get_load_path);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
+ }
+ 
+ CompressedTexture2D::~CompressedTexture2D() {
+@@ -569,10 +569,10 @@ void CompressedTexture3D::reload_from_file() {
+ }
+ 
+ void CompressedTexture3D::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTexture3D::load);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTexture3D::load);
+ 	ClassDB::bind_method(D_METHOD("get_load_path"), &CompressedTexture3D::get_load_path);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
+ }
+ 
+ CompressedTexture3D::~CompressedTexture3D() {
+@@ -722,10 +722,10 @@ void CompressedTextureLayered::reload_from_file() {
+ }
+ 
+ void CompressedTextureLayered::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTextureLayered::load);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &CompressedTextureLayered::load);
+ 	ClassDB::bind_method(D_METHOD("get_load_path"), &CompressedTextureLayered::get_load_path);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.ctex"), "load", "get_load_path");
+ }
+ 
+ CompressedTextureLayered::CompressedTextureLayered(LayeredType p_type) {
+diff --git a/scene/resources/font.cpp b/scene/resources/font.cpp
+index 3610c6718d..42aa438dca 100644
+--- a/scene/resources/font.cpp
++++ b/scene/resources/font.cpp
+@@ -916,8 +916,8 @@ void FontFile::_convert_mono_4bit(Ref<Image> &p_source, int p_page, int p_ch, in
+ }
+ 
+ void FontFile::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load_bitmap_font", "path"), &FontFile::load_bitmap_font);
+-	ClassDB::bind_method(D_METHOD("load_dynamic_font", "path"), &FontFile::load_dynamic_font);
++	// ClassDB::bind_method(D_METHOD("load_bitmap_font", "path"), &FontFile::load_bitmap_font);
++	// ClassDB::bind_method(D_METHOD("load_dynamic_font", "path"), &FontFile::load_dynamic_font);
+ 
+ 	ClassDB::bind_method(D_METHOD("set_data", "data"), &FontFile::set_data);
+ 	ClassDB::bind_method(D_METHOD("get_data"), &FontFile::get_data);
+diff --git a/scene/resources/packed_scene.cpp b/scene/resources/packed_scene.cpp
+index 3668b8f714..3a12914d5c 100644
+--- a/scene/resources/packed_scene.cpp
++++ b/scene/resources/packed_scene.cpp
+@@ -2696,11 +2696,11 @@ void PackedScene::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("pack", "path"), &PackedScene::pack);
+ 	ClassDB::bind_method(D_METHOD("instantiate", "edit_state"), &PackedScene::instantiate, DEFVAL(GEN_EDIT_STATE_DISABLED));
+ 	ClassDB::bind_method(D_METHOD("can_instantiate"), &PackedScene::can_instantiate);
+-	ClassDB::bind_method(D_METHOD("_set_bundled_scene", "scene"), &PackedScene::_set_bundled_scene);
++	// ClassDB::bind_method(D_METHOD("_set_bundled_scene", "scene"), &PackedScene::_set_bundled_scene);
+ 	ClassDB::bind_method(D_METHOD("_get_bundled_scene"), &PackedScene::_get_bundled_scene);
+ 	ClassDB::bind_method(D_METHOD("get_state"), &PackedScene::get_state);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "_bundled", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_STORAGE | PROPERTY_USAGE_INTERNAL), "_set_bundled_scene", "_get_bundled_scene");
++	// ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "_bundled", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_STORAGE | PROPERTY_USAGE_INTERNAL), "_set_bundled_scene", "_get_bundled_scene");
+ 
+ 	BIND_ENUM_CONSTANT(GEN_EDIT_STATE_DISABLED);
+ 	BIND_ENUM_CONSTANT(GEN_EDIT_STATE_INSTANCE);
+diff --git a/scene/resources/shader.cpp b/scene/resources/shader.cpp
+index e996d69bc0..9e4d3cc101 100644
+--- a/scene/resources/shader.cpp
++++ b/scene/resources/shader.cpp
+@@ -272,7 +272,7 @@ Array Shader::_get_shader_uniform_list(bool p_get_groups) {
+ void Shader::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_mode"), &Shader::get_mode);
+ 
+-	ClassDB::bind_method(D_METHOD("set_code", "code"), &Shader::set_code);
++	// ClassDB::bind_method(D_METHOD("set_code", "code"), &Shader::set_code);
+ 	ClassDB::bind_method(D_METHOD("get_code"), &Shader::get_code);
+ 
+ 	ClassDB::bind_method(D_METHOD("set_default_texture_parameter", "name", "texture", "index"), &Shader::set_default_texture_parameter, DEFVAL(0));
+@@ -285,7 +285,7 @@ void Shader::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("inspect_native_shader_code"), &Shader::inspect_native_shader_code);
+ 	ClassDB::set_method_flags(get_class_static(), StringName("inspect_native_shader_code"), METHOD_FLAGS_DEFAULT | METHOD_FLAG_EDITOR);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "code", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_code", "get_code");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "code", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_code", "get_code");
+ 
+ 	BIND_ENUM_CONSTANT(MODE_SPATIAL);
+ 	BIND_ENUM_CONSTANT(MODE_CANVAS_ITEM);
+diff --git a/scene/resources/shader_include.cpp b/scene/resources/shader_include.cpp
+index 6378ef20ba..e52dbe9914 100644
+--- a/scene/resources/shader_include.cpp
++++ b/scene/resources/shader_include.cpp
+@@ -77,8 +77,8 @@ void ShaderInclude::set_include_path(const String &p_path) {
+ }
+ 
+ void ShaderInclude::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("set_code", "code"), &ShaderInclude::set_code);
++	// ClassDB::bind_method(D_METHOD("set_code", "code"), &ShaderInclude::set_code);
+ 	ClassDB::bind_method(D_METHOD("get_code"), &ShaderInclude::get_code);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "code", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_code", "get_code");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "code", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_code", "get_code");
+ }
+diff --git a/scene/resources/streamed_texture.cpp b/scene/resources/streamed_texture.cpp
+index f77d5b4624..add9e161ce 100644
+--- a/scene/resources/streamed_texture.cpp
++++ b/scene/resources/streamed_texture.cpp
+@@ -449,9 +449,9 @@ void StreamedTexture2D::reload_from_file() {
+ }
+ 
+ void StreamedTexture2D::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("load", "path"), &StreamedTexture2D::load);
++	// ClassDB::bind_method(D_METHOD("load", "path"), &StreamedTexture2D::load);
+ 	ClassDB::bind_method(D_METHOD("get_load_path"), &StreamedTexture2D::get_load_path);
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.stex"), "load", "get_load_path");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "load_path", PROPERTY_HINT_FILE, "*.stex"), "load", "get_load_path");
+ 
+ 	ClassDB::bind_method(D_METHOD("set_max_lod_override", "max_lod"), &StreamedTexture2D::set_max_lod_override);
+ 	ClassDB::bind_method(D_METHOD("get_max_lod_override"), &StreamedTexture2D::get_max_lod_override);
+diff --git a/scene/resources/video_stream.cpp b/scene/resources/video_stream.cpp
+index 9ed5d0b1f5..3255a5e803 100644
+--- a/scene/resources/video_stream.cpp
++++ b/scene/resources/video_stream.cpp
+@@ -177,10 +177,10 @@ String VideoStream::get_file() {
+ }
+ 
+ void VideoStream::_bind_methods() {
+-	ClassDB::bind_method(D_METHOD("set_file", "file"), &VideoStream::set_file);
++	// ClassDB::bind_method(D_METHOD("set_file", "file"), &VideoStream::set_file);
+ 	ClassDB::bind_method(D_METHOD("get_file"), &VideoStream::get_file);
+ 
+-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "file"), "set_file", "get_file");
++	// ADD_PROPERTY(PropertyInfo(Variant::STRING, "file"), "set_file", "get_file");
+ 
+ 	GDVIRTUAL_BIND(_instantiate_playback);
+ }
+diff --git a/servers/display/display_server.compat.inc b/servers/display/display_server.compat.inc
+index 270bb607ec..62d119e7e0 100644
+--- a/servers/display/display_server.compat.inc
++++ b/servers/display/display_server.compat.inc
+@@ -55,8 +55,8 @@ Rect2i DisplayServer::_get_display_safe_area_bind_compat_119196() const {
+ }
+ 
+ void DisplayServer::_bind_compatibility_methods() {
+-	ClassDB::bind_compatibility_method(D_METHOD("file_dialog_show", "title", "current_directory", "filename", "show_hidden", "mode", "filters", "callback"), &DisplayServer::_file_dialog_show_bind_compat_98194);
+-	ClassDB::bind_compatibility_method(D_METHOD("file_dialog_with_options_show", "title", "current_directory", "root", "filename", "show_hidden", "mode", "filters", "options", "callback"), &DisplayServer::_file_dialog_with_options_show_bind_compat_98194);
++	// ClassDB::bind_compatibility_method(D_METHOD("file_dialog_show", "title", "current_directory", "filename", "show_hidden", "mode", "filters", "callback"), &DisplayServer::_file_dialog_show_bind_compat_98194);
++	// ClassDB::bind_compatibility_method(D_METHOD("file_dialog_with_options_show", "title", "current_directory", "root", "filename", "show_hidden", "mode", "filters", "options", "callback"), &DisplayServer::_file_dialog_with_options_show_bind_compat_98194);
+ 	ClassDB::bind_compatibility_method(D_METHOD("accessibility_create_sub_text_edit_elements", "parent_rid", "shaped_text", "min_height", "insert_pos"), &DisplayServer::_accessibility_create_sub_text_edit_elements_bind_compat_113459, DEFVAL(-1));
+ 	ClassDB::bind_compatibility_method(D_METHOD("get_display_cutouts"), &DisplayServer::_get_display_cutouts_bind_compat_119196);
+ 	ClassDB::bind_compatibility_method(D_METHOD("get_display_safe_area"), &DisplayServer::_get_display_safe_area_bind_compat_119196);
+diff --git a/servers/display/display_server.cpp b/servers/display/display_server.cpp
+index d363550e2b..58c62fe0eb 100644
+--- a/servers/display/display_server.cpp
++++ b/servers/display/display_server.cpp
+@@ -1460,13 +1460,13 @@ void DisplayServer::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("mouse_get_position"), &DisplayServer::mouse_get_position);
+ 	ClassDB::bind_method(D_METHOD("mouse_get_button_state"), &DisplayServer::mouse_get_button_state);
+ 
+-	ClassDB::bind_method(D_METHOD("clipboard_set", "clipboard"), &DisplayServer::clipboard_set);
+-	ClassDB::bind_method(D_METHOD("clipboard_get"), &DisplayServer::clipboard_get);
+-	ClassDB::bind_method(D_METHOD("clipboard_get_image"), &DisplayServer::clipboard_get_image);
+-	ClassDB::bind_method(D_METHOD("clipboard_has"), &DisplayServer::clipboard_has);
+-	ClassDB::bind_method(D_METHOD("clipboard_has_image"), &DisplayServer::clipboard_has_image);
+-	ClassDB::bind_method(D_METHOD("clipboard_set_primary", "clipboard_primary"), &DisplayServer::clipboard_set_primary);
+-	ClassDB::bind_method(D_METHOD("clipboard_get_primary"), &DisplayServer::clipboard_get_primary);
++	// ClassDB::bind_method(D_METHOD("clipboard_set", "clipboard"), &DisplayServer::clipboard_set);
++	// ClassDB::bind_method(D_METHOD("clipboard_get"), &DisplayServer::clipboard_get);
++	// ClassDB::bind_method(D_METHOD("clipboard_get_image"), &DisplayServer::clipboard_get_image);
++	// ClassDB::bind_method(D_METHOD("clipboard_has"), &DisplayServer::clipboard_has);
++	// ClassDB::bind_method(D_METHOD("clipboard_has_image"), &DisplayServer::clipboard_has_image);
++	// ClassDB::bind_method(D_METHOD("clipboard_set_primary", "clipboard_primary"), &DisplayServer::clipboard_set_primary);
++	// ClassDB::bind_method(D_METHOD("clipboard_get_primary"), &DisplayServer::clipboard_get_primary);
+ 
+ 	ClassDB::bind_method(D_METHOD("get_display_cutouts", "screen"), &DisplayServer::get_display_cutouts, DEFVAL(DisplayServerEnums::SCREEN_OF_MAIN_WINDOW));
+ 	ClassDB::bind_method(D_METHOD("get_display_safe_area", "screen"), &DisplayServer::get_display_safe_area, DEFVAL(DisplayServerEnums::SCREEN_OF_MAIN_WINDOW));
+@@ -1690,11 +1690,11 @@ void DisplayServer::_bind_methods() {
+ 
+ 	ClassDB::bind_method(D_METHOD("enable_for_stealing_focus", "process_id"), &DisplayServer::enable_for_stealing_focus);
+ 
+-	ClassDB::bind_method(D_METHOD("dialog_show", "title", "description", "buttons", "callback"), &DisplayServer::dialog_show);
+-	ClassDB::bind_method(D_METHOD("dialog_input_text", "title", "description", "existing_text", "callback"), &DisplayServer::dialog_input_text);
++	// ClassDB::bind_method(D_METHOD("dialog_show", "title", "description", "buttons", "callback"), &DisplayServer::dialog_show);
++	// ClassDB::bind_method(D_METHOD("dialog_input_text", "title", "description", "existing_text", "callback"), &DisplayServer::dialog_input_text);
+ 
+-	ClassDB::bind_method(D_METHOD("file_dialog_show", "title", "current_directory", "filename", "show_hidden", "mode", "filters", "callback", "parent_window_id"), &DisplayServer::file_dialog_show, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
+-	ClassDB::bind_method(D_METHOD("file_dialog_with_options_show", "title", "current_directory", "root", "filename", "show_hidden", "mode", "filters", "options", "callback", "parent_window_id"), &DisplayServer::file_dialog_with_options_show, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
++	// ClassDB::bind_method(D_METHOD("file_dialog_show", "title", "current_directory", "filename", "show_hidden", "mode", "filters", "callback", "parent_window_id"), &DisplayServer::file_dialog_show, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
++	// ClassDB::bind_method(D_METHOD("file_dialog_with_options_show", "title", "current_directory", "root", "filename", "show_hidden", "mode", "filters", "options", "callback", "parent_window_id"), &DisplayServer::file_dialog_with_options_show, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
+ 
+ 	ClassDB::bind_method(D_METHOD("beep"), &DisplayServer::beep);
+ 
+@@ -1712,7 +1712,7 @@ void DisplayServer::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("process_events"), &DisplayServer::process_events);
+ 	ClassDB::bind_method(D_METHOD("force_process_and_drop_events"), &DisplayServer::force_process_and_drop_events);
+ 
+-	ClassDB::bind_method(D_METHOD("set_native_icon", "filename"), &DisplayServer::set_native_icon);
++	// ClassDB::bind_method(D_METHOD("set_native_icon", "filename"), &DisplayServer::set_native_icon);
+ 	ClassDB::bind_method(D_METHOD("set_icon", "image"), &DisplayServer::set_icon);
+ 
+ 	ClassDB::bind_method(D_METHOD("create_status_indicator", "icon", "tooltip", "callback"), &DisplayServer::create_status_indicator);
+diff --git a/servers/rendering/rendering_server.cpp b/servers/rendering/rendering_server.cpp
+index 9883103dfd..d898bbb112 100644
+--- a/servers/rendering/rendering_server.cpp
++++ b/servers/rendering/rendering_server.cpp
+@@ -2326,7 +2326,7 @@ void RenderingServer::_bind_methods() {
+ 	/* SHADER */
+ 
+ 	ClassDB::bind_method(D_METHOD("shader_create"), &RenderingServer::shader_create);
+-	ClassDB::bind_method(D_METHOD("shader_set_code", "shader", "code"), &RenderingServer::shader_set_code);
++	// ClassDB::bind_method(D_METHOD("shader_set_code", "shader", "code"), &RenderingServer::shader_set_code);
+ 	ClassDB::bind_method(D_METHOD("shader_set_path_hint", "shader", "path"), &RenderingServer::shader_set_path_hint);
+ 	ClassDB::bind_method(D_METHOD("shader_get_code", "shader"), &RenderingServer::shader_get_code);
+ 	ClassDB::bind_method(D_METHOD("get_shader_parameter_list", "shader"), &RenderingServer::_shader_get_shader_parameter_list);
+diff --git a/servers/text/text_server.cpp b/servers/text/text_server.cpp
+index c58f46ee06..ce977cf0d5 100644
+--- a/servers/text/text_server.cpp
++++ b/servers/text/text_server.cpp
+@@ -203,11 +203,11 @@ void TextServer::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_name"), &TextServer::get_name);
+ 	ClassDB::bind_method(D_METHOD("get_short_name"), &TextServer::get_short_name);
+ 	ClassDB::bind_method(D_METHOD("get_features"), &TextServer::get_features);
+-	ClassDB::bind_method(D_METHOD("load_support_data", "filename"), &TextServer::load_support_data);
++	// ClassDB::bind_method(D_METHOD("load_support_data", "filename"), &TextServer::load_support_data);
+ 
+ 	ClassDB::bind_method(D_METHOD("get_support_data_filename"), &TextServer::get_support_data_filename);
+ 	ClassDB::bind_method(D_METHOD("get_support_data_info"), &TextServer::get_support_data_info);
+-	ClassDB::bind_method(D_METHOD("save_support_data", "filename"), &TextServer::save_support_data);
++	// ClassDB::bind_method(D_METHOD("save_support_data", "filename"), &TextServer::save_support_data);
+ 	ClassDB::bind_method(D_METHOD("get_support_data"), &TextServer::get_support_data);
+ 	ClassDB::bind_method(D_METHOD("is_locale_using_support_data", "locale"), &TextServer::is_locale_using_support_data);
+ 
