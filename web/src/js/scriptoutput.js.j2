@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function() {
 		const spinner = document.querySelector("#spinner");
 		spinner.classList.add("active");
 		try {
-			const response = await requestFunction(this.action, {{ site.gdscript_function.token | tojson }}, params);
+			const response = await requestFunction(this.action, params);
 			const result = await response.json();
 			switch (result.result) {
 				case 'ok':
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function() {
 		}
 	});
 
-	requestFunction({{ (site.function_url + site.version_function.url) | tojson }}, {{ site.version_function.token | tojson }})
+	requestFunction({{ (site.function_url + site.version_function.url) | tojson }})
 		.then(response => response.text())
 		.then(version => {
 			document.querySelector("#godot-version").textContent = version;

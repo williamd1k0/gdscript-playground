@@ -12,17 +12,13 @@ function_url: https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-f1a44419-
 
 version_function:
   url: godot/version
-  token: Va7SERobvyMAkg9
 gdscript_function:
   url: godot/gdscript
-  token: Op2VrNDf6aiY8Jv
 
 rentry_function:
   url: share/rentry
-  token: Qy4TKS1Psz1OPct
 gist_function:
   url: share/gist
-  token: Ri1bVMVzSmG30h4
 
 ads_enabled: true
 custom_ads_enabled: true
