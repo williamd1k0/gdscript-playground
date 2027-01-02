@@ -89,6 +89,10 @@ and (max-width : 520px) {
     background-color: rgb(138, 26, 69);
 }
 
+#console .script-error {
+    color: #ff5555;
+}
+
 #ShareModal {
     width: min(500px, 95%);
     padding: 0;
