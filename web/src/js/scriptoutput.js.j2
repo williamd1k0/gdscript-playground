@@ -1,5 +1,10 @@
 var OUTPUT;
 
+function showOutput(text, isScriptError = false) {
+	OUTPUT.dom.classList.toggle("script-error", isScriptError);
+	replaceDocument(OUTPUT, text);
+}
+
 document.addEventListener("DOMContentLoaded", function() {
 	OUTPUT = new EditorView({
 		parent: document.querySelector("#console"),
@@ -14,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	document.querySelector("#run-script").addEventListener("submit", async function(event) {
 		event.preventDefault();
 		EDITOR.dispatch({effects: markError.of(null)});
-		replaceDocument(OUTPUT, '');
+		showOutput('');
 		const params = Object.fromEntries(new FormData(this));
 		params.code = EDITOR.state.doc.toString();
 		const spinner = document.querySelector("#spinner");
@@ -24,17 +29,17 @@ document.addEventListener("DOMContentLoaded", function() {
 			const result = await response.json();
 			switch (result.result) {
 				case 'ok':
-					replaceDocument(OUTPUT, result.output.trim() || 'None');
+					showOutput(result.output.trim() || 'None');
 					break;
 				case 'error':
-					replaceDocument(OUTPUT, result.message);
+					showOutput(result.message, true);
 					EDITOR.dispatch({effects: markError.of(Number(result.line))});
 					break;
 				default:
 					throw new Error("Unknown response.");
 			}
 		} catch (error) {
-			replaceDocument(OUTPUT, "Could not run script: " + error.message);
+			showOutput("Could not run script: " + error.message);
 		} finally {
 			spinner.classList.remove("active");
 		}
